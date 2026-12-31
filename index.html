@@ -1,151 +1,980 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#064e2b"><title>NAIJA DAILY — One App. Everyday Solutions.</title><link rel="manifest" href="data:application/manifest+json,{%22name%22:%22NAIJA%20DAILY%22,%22short_name%22:%22NAIJA%20DAILY%22,%22display%22:%22standalone%22,%22background_color%22:%22%23064e2b%22,%22theme_color%22:%22%23064e2b%22}">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#064e2b">
+<meta name="description" content="NAIJA DAILY — One App. Everyday Solutions. Market prices, jobs, services, marketplace and budgeting for Nigeria. No fake prices, jobs or listings.">
+<title>NAIJA DAILY — One App. Everyday Solutions.</title>
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22NAIJA%20DAILY%22,%22short_name%22:%22NAIJA%20DAILY%22,%22display%22:%22standalone%22,%22background_color%22:%22%23064e2b%22,%22theme_color%22:%22%23064e2b%22}">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#eef3ee;color:#102018}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.phone{max-width:480px;margin:auto;min-height:100dvh;background:#f7faf7;position:relative;box-shadow:0 0 40px #0002;padding-bottom:92px}
-@media(min-width:700px){.phone{margin:18px auto;border-radius:28px;overflow:hidden;min-height:calc(100dvh - 36px)}}
-.splash{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#043d22,#087a43);color:#fff;display:grid;place-items:center;text-align:center;transition:.5s}.splash.hide{opacity:0;pointer-events:none}.logo{width:92px;height:92px;border-radius:26px;background:#fff;color:#064e2b;display:grid;place-items:center;font-size:42px;font-weight:900;margin:auto;border:4px solid #d4af37}.gold{color:#d4af37}
-header{background:linear-gradient(135deg,#064e2b,#087a43);color:#fff;padding:18px 18px 24px;border-radius:0 0 28px 28px}.top{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:10px;align-items:center}.brand b{font-size:20px;letter-spacing:.5px}.mini{width:42px;height:42px;border-radius:13px;background:#fff;color:#064e2b;display:grid;place-items:center;font-weight:900;border:2px solid #d4af37}.iconbtn{background:#ffffff22;color:#fff;border:1px solid #ffffff44;border-radius:50%;width:42px;height:42px;position:relative}.dot{position:absolute;top:7px;right:8px;width:9px;height:9px;background:#d4af37;border-radius:50%}
-.search{display:flex;gap:8px;margin-top:16px}.search input{flex:1;border:0;border-radius:16px;padding:14px}.search button,.btn{background:#064e2b;color:#fff;border:0;border-radius:16px;padding:13px 16px;font-weight:800}.btn.goldb{background:#d4af37;color:#231a00}.btn.light{background:#e7f2e9;color:#064e2b}.btn.block{width:100%}
-main{padding:16px}.card{background:#fff;border:1px solid #e2ebe2;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #064e2b0d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.tile{background:#fff;border:1px solid #e2ebe2;border-radius:18px;padding:14px 6px}.tile span{font-size:26px;display:block}.muted{color:#64746a;font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#e7f2e9;color:#064e2b;font-size:12px;font-weight:800}.pill.pending{background:#fff3cd;color:#7a5a00}.pill.verified{background:#d9f2df;color:#075c2e}.pill.rejected{background:#fde2e2;color:#8b1e1e}.price{font-size:22px;font-weight:900;color:#064e2b}
-label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:1px solid #cfdccf;border-radius:14px;background:#fff}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#fff;border-top:1px solid #e2ebe2;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}nav button{background:none;border:0;color:#64746a;font-size:11px;font-weight:700}nav button span{display:block;font-size:22px}nav button.active{color:#064e2b}
+:root{--green:#064e2b;--green2:#087a43;--green3:#0a8a4d;--gold:#d4af37;--ink:#102018;--muted:#5f7065;--line:#e0eae0;--bg:#eef3ee;--card:#fff;--soft:#e7f2e9;--warn:#fff3cd;--bad:#fde2e2;--radius:20px;--shadow:0 4px 18px rgba(6,78,43,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{line-height:1.2;margin:.4em 0}h2{font-size:26px}h3{font-size:18px}p{margin:.5em 0}a{color:var(--green2);font-weight:700}
+.app{max-width:1080px;margin:auto;min-height:100dvh;background:#f7faf7;position:relative;box-shadow:0 0 40px rgba(0,0,0,.12);padding-bottom:104px}
+.splash{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#043d22,#087a43);color:#fff;display:grid;place-items:center;text-align:center;transition:.5s;padding:24px}.splash.hide{opacity:0;pointer-events:none}
+.logo{width:92px;height:92px;border-radius:26px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:42px;font-weight:900;margin:auto;border:4px solid var(--gold)}.gold{color:var(--gold)}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:16px 18px 22px;border-radius:0 0 28px 28px;position:sticky;top:0;z-index:30}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;gap:10px;align-items:center;min-width:0}.brand b{font-size:20px;letter-spacing:.5px}.brand small{color:#d9f2df}
+.mini{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:900;border:2px solid var(--gold);font-size:20px}
+.iconbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:50%;width:44px;height:44px;position:relative;font-size:19px}.dot{position:absolute;top:7px;right:8px;width:10px;height:10px;background:var(--gold);border-radius:50%;display:none}.dot.on{display:block}
+.headrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.headrow select{width:auto;padding:9px 10px}
+.search{display:flex;gap:8px;margin-top:12px}.search input{flex:1;min-width:0;border:0;border-radius:16px;padding:14px}
+.btn{background:var(--green);color:#fff;border:0;border-radius:16px;padding:13px 18px;font-weight:800;display:inline-block;text-align:center;text-decoration:none}.btn:hover{background:var(--green2)}.btn.goldb{background:var(--gold);color:#231a00}.btn.goldb:hover{background:#e3c35c}.btn.light{background:var(--soft);color:var(--green)}.btn.danger{background:#8b1e1e}.btn.block{width:100%}.btn.small{padding:9px 13px;border-radius:12px;font-size:14px}
+main{padding:16px;max-width:920px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+@media(max-width:560px){.grid4{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.grid.wide2{grid-template-columns:1fr 1fr}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 8px;color:var(--ink);font-weight:700;box-shadow:var(--shadow)}.tile span{font-size:28px;display:block;margin-bottom:6px}.tile small{display:block;color:var(--muted);font-weight:600;margin-top:4px}.tile:hover{border-color:var(--gold)}
+.muted{color:var(--muted);font-size:14px}.small{font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--green);font-size:12px;font-weight:800;margin:2px 2px 2px 0}.pill.pending{background:var(--warn);color:#7a5a00}.pill.verified,.pill.approved{background:#d9f2df;color:#075c2e}.pill.rejected{background:var(--bad);color:#8b1e1e}.pill.community_reported{background:#e3ecff;color:#1d3f8f}.pill.goldpill{background:#f7ecc8;color:#6d5200}
+.price{font-size:22px;font-weight:900;color:var(--green);white-space:nowrap}
+label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:1px solid #cfdccf;border-radius:14px;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff;border:1px solid #cfdccf;border-radius:99px;padding:8px 13px;font-weight:700;color:var(--green);font-size:14px}.chip.on{background:var(--green);color:#fff;border-color:var(--green)}header .chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(640px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 -6px 24px rgba(6,78,43,.10)}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;padding:4px 2px}nav button span{display:block;font-size:22px}nav button i{font-style:normal}nav button.active{color:var(--green)}
+nav button.postbtn span{background:var(--green);color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin:-18px auto 2px;border:3px solid var(--gold);font-size:24px}
 .screen{display:none}.screen.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
-.hero{background:linear-gradient(135deg,#064e2b,#0a8a4d);color:#fff;border-radius:24px;padding:20px}.chips{display:flex;gap:8px;overflow:auto;padding:4px 0}.chip{white-space:nowrap;border:1px solid #cfdccf;background:#fff;border-radius:99px;padding:9px 13px;font-weight:700}.chip.on{background:#064e2b;color:#fff}
-.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#102018;color:#fff;padding:12px 16px;border-radius:99px;z-index:60;display:none;max-width:90%;text-align:center}
-.onboard{text-align:center;padding:28px 20px}.big{font-size:58px}.progress{height:6px;background:#e2ebe2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#d4af37}
-.listitem{display:flex;gap:12px;align-items:center}.avatar{width:52px;height:52px;border-radius:16px;background:#e7f2e9;display:grid;place-items:center;font-size:26px;flex:none}
-small{color:#64746a}hr{border:0;border-top:1px solid #e2ebe2}
-</style></head><body>
-<div class="splash" id="splash"><div><div class="logo">₦</div><h1>NAIJA DAILY</h1><p class="gold"><b>One App. Everyday Solutions.</b></p><p>ORACLE OG PROCONNECT HUB</p></div></div>
-<div class="phone">
-<header id="appHeader"><div class="top"><div class="brand"><div class="mini">₦</div><div><b>NAIJA DAILY</b><br><small style="color:#d9f2df">One App. Everyday Solutions.</small></div></div><button class="iconbtn" onclick="go('notifications')">🔔<i class="dot"></i></button></div>
-<div class="row" style="margin-top:14px"><button class="chip" onclick="go('markets')">📍 <span id="locLabel">Lagos • Mile 12 Market</span> ▾</button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:9px"><option value="en">English</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="ha">Hausa</option></select></div>
-<div class="search"><input id="globalSearch" placeholder="Search rice, beans, garri, yam…"><button onclick="searchGo()">Search</button></div></header>
+.hero{background:linear-gradient(135deg,var(--green),var(--green3));color:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow)}.hero h2{font-size:28px}.hero .pill{background:rgba(255,255,255,.18);color:#fff}
+.banner{border-left:5px solid var(--gold);background:#fffaf0}.banner.green{border-left-color:var(--green2);background:#f0f8f1}.banner.red{border-left-color:#b3261e;background:#fff5f5}
+.empty{text-align:center;padding:28px 16px}.empty .big{font-size:52px}.big{font-size:56px}
+.listitem{display:flex;gap:12px;align-items:flex-start}.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid #cfdccf;background:#fff;border-radius:99px;padding:9px 15px;font-weight:800;color:var(--green)}.tabs button.on{background:var(--green);color:#fff}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:760px){.filters{grid-template-columns:repeat(4,1fr)}}
+.stat{text-align:center}.stat .num{font-size:28px;font-weight:900;color:var(--green)}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:99px}
+.progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);transition:.3s}
+.onboard{text-align:center;padding:28px 20px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;background:var(--green);color:#fff;padding:13px 18px;border-radius:16px;font-weight:700;z-index:70;display:none;max-width:min(92vw,520px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}.msg{max-width:88%;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid var(--line)}.msg.me{align-self:flex-end;background:var(--soft)}.msg .tag{display:block;font-size:11px;font-weight:800;color:#7a5a00;margin-bottom:4px}
+.switchrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.switchrow:last-child{border-bottom:0}.switchrow input{width:24px;height:24px;accent-color:var(--green2)}
+footer{padding:24px 18px 8px;text-align:center;color:var(--muted);font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.kv:last-child{border-bottom:0}
+.cheapest{border:2px solid var(--gold)!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><div><div class="logo">₦</div><h1>NAIJA DAILY</h1><p class="gold"><b>One App. Everyday Solutions.</b></p><p>ORACLE OG PROCONNECT HUB</p></div></div>
+
+<div class="app">
+<header id="appHeader">
+  <div class="top">
+    <div class="brand"><div class="mini" aria-hidden="true">₦</div><div><b>NAIJA DAILY</b><br><small>One App. Everyday Solutions.</small></div></div>
+    <button class="iconbtn" onclick="go('notifications')" aria-label="Notifications">🔔<i class="dot" id="notifDot"></i></button>
+  </div>
+  <div class="headrow">
+    <button class="chip" onclick="go('markets')">📍 <span id="locLabel">Nigeria • All states</span> ▾</button>
+    <select id="langSel" onchange="setLang(this.value)" aria-label="Language">
+      <option value="en">English</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="ha">Hausa</option>
+    </select>
+    <button class="chip" id="authChip" onclick="go('auth')">Sign in</button>
+  </div>
+  <form class="search" onsubmit="event.preventDefault();searchGo()">
+    <input id="globalSearch" data-i18n-ph="searchPh" placeholder="Search products, markets, jobs, services…" aria-label="Search">
+    <button class="btn goldb" type="submit" data-i18n="search">Search</button>
+  </form>
+</header>
 
 <main>
-<!-- ONBOARDING -->
-<section class="screen" id="screen-onboarding"><div class="card onboard"><div class="progress"><i id="obBar" style="width:33%"></i></div><div class="big" id="obIcon">🛒</div><h2 id="obTitle">Know market prices before you go</h2><p class="muted" id="obText">Compare community-reported and verified prices across Nigerian markets. No fake prices — every price shows its date and status.</p><button class="btn block" onclick="nextOnboard()">Continue</button><p><button class="chip" onclick="finishOnboard()">Skip</button></p></div></section>
-
-<!-- AUTH -->
-<section class="screen" id="screen-auth"><div class="card"><h2>Welcome to NAIJA DAILY</h2><p class="muted">Create a free account to submit prices, save products and get alerts.</p>
-<label>Full name</label><input id="authName" placeholder="Your name"><label>Email or phone</label><input id="authId" placeholder="you@example.com / 0803…"><label>Password</label><input id="authPass" type="password" placeholder="••••••••"><label>State</label><select id="authState"></select>
-<p><button class="btn block" onclick="doAuth()">Create account / Sign in</button></p><button class="btn light block" onclick="finishOnboard()">Continue as guest</button><p class="muted">Forgot password? Use your email/phone recovery in the full Supabase version. Your details stay on this device in this web version.</p></div></section>
-
-<!-- HOME -->
-<section class="screen active" id="screen-home">
-<div class="hero"><span class="pill">NAIJA PRICECHECK</span><h2 id="homeTitle">Find affordable food near you</h2><p>Compare prices market by market. Cheapest reported price is highlighted only for the same product and same unit.</p><button class="btn goldb" onclick="go('explore')">Compare prices →</button> <button class="btn light" onclick="go('submit')">+ Submit price</button></div>
-<h3>Everyday services</h3><div class="grid4">
-<button class="tile" onclick="go('explore')"><span>🥘</span>Market Prices</button>
-<button class="tile" onclick="soon('Jobs')"><span>💼</span>Find Jobs</button>
-<button class="tile" onclick="soon('Services')"><span>🛠️</span>Find Services</button>
-<button class="tile" onclick="soon('Budget')"><span>👛</span>My Budget</button></div>
-<div class="row"><h3>Latest market updates</h3><button class="chip" onclick="go('explore')">See all</button></div><div id="latest"></div>
-<h3>Recommended products</h3><div class="chips" id="recChips"></div>
-<div class="card"><h3>🛡️ How verification works</h3><p class="muted"><span class="pill pending">Pending</span> waiting for admin &nbsp;<span class="pill">Community reported</span> from users &nbsp;<span class="pill verified">Verified</span> checked by admin. Old prices expire and are never shown as current.</p></div>
+<section class="screen" id="screen-onboarding" aria-label="Welcome">
+  <div class="card onboard">
+    <div class="progress"><i id="obBar" style="width:25%"></i></div>
+    <div class="big" id="obIcon" aria-hidden="true">🛒</div>
+    <h2 id="obTitle">Know market prices before you go</h2>
+    <p class="muted" id="obText">Compare community-reported and verified prices across Nigerian markets. No fake prices — every price shows its date and status.</p>
+    <button class="btn block" onclick="nextOnboard()" data-i18n="continue">Continue</button>
+    <p><button class="chip" onclick="finishOnboard()" data-i18n="skip">Skip</button></p>
+  </div>
 </section>
 
-<!-- EXPLORE / COMPARE -->
-<section class="screen" id="screen-explore"><h2>Explore & Compare</h2>
-<div class="card"><label>Product</label><select id="cmpProduct"></select><label>Unit (compare same unit only)</label><select id="cmpUnit"><option>kg</option><option>bag</option><option>litre</option><option>piece</option><option>basket</option><option>paint bucket</option><option>crate</option><option>tuber</option></select>
-<label>State</label><select id="cmpState"><option value="">All states</option></select><p><button class="btn block" onclick="renderCompare()">Compare across markets</button></p></div>
-<div id="compareOut"></div>
-<h3>Browse products</h3><div class="grid" id="productGrid"></div></section>
+<section class="screen" id="screen-auth" aria-label="Sign in">
+  <div class="card">
+    <h2 data-i18n="welcome">Welcome to NAIJA DAILY</h2>
+    <p class="muted" data-i18n="authSub">Create a free account to submit prices, post jobs and services, sell in the marketplace and save items.</p>
+    <div class="tabs" role="tablist">
+      <button id="tabRegister" class="on" onclick="authTab('register')" data-i18n="register">Register</button>
+      <button id="tabSignin" onclick="authTab('signin')" data-i18n="signin">Sign in</button>
+      <button id="tabForgot" onclick="authTab('forgot')" data-i18n="forgot">Forgot password</button>
+    </div>
+    <div id="authForm">
+      <div id="authNameWrap"><label for="authName" data-i18n="fullName">Full name</label><input id="authName" autocomplete="name" placeholder="Your name"></div>
+      <label for="authId" data-i18n="emailPhone">Email or phone</label><input id="authId" autocomplete="username" placeholder="you@example.com / 0803…">
+      <div id="authPassWrap"><label for="authPass" data-i18n="password">Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <div id="authStateWrap"><label for="authState" data-i18n="state">State</label><select id="authState"></select></div>
+      <p><button class="btn block" id="authSubmit" onclick="doAuth()">Create account</button></p>
+    </div>
+    <div id="forgotBox" style="display:none">
+      <p class="muted">Enter the email or phone you registered with. In the live version a secure recovery link/code is sent by the account provider (Supabase Auth). This web prototype never stores your password.</p>
+      <label for="forgotId" data-i18n="emailPhone">Email or phone</label><input id="forgotId" placeholder="you@example.com / 0803…">
+      <p><button class="btn block" onclick="doForgot()">Request recovery</button></p>
+    </div>
+    <button class="btn light block" onclick="finishOnboard()" data-i18n="guest">Continue as guest</button>
+    <p class="muted small">🔒 Prototype note: your profile is kept only in this browser (localStorage). Your password is never saved here. Live accounts will use secure server authentication.</p>
+  </div>
+</section>
 
-<!-- MARKETS -->
-<section class="screen" id="screen-markets"><h2>Market Directory</h2><input id="marketSearch" placeholder="Search market or city…" oninput="renderMarkets()"><div id="marketList"></div>
-<div class="card"><h3>Your market not listed?</h3><p class="muted">Submit a price and choose “Other market” — admin will add verified markets. All 36 states + FCT are supported.</p><button class="btn" onclick="go('submit')">Submit price</button></div></section>
+<section class="screen active" id="screen-home" aria-label="Home">
+  <div class="hero">
+    <span class="pill">NAIJA DAILY</span>
+    <h2 id="homeTitle" data-i18n="heroTitle">Everyday solutions for Nigeria</h2>
+    <p data-i18n="heroSub">Market prices, jobs, trusted services, marketplace and budgeting — in one app, with honest labels on everything.</p>
+    <button class="btn goldb" onclick="go('pricecheck')" data-i18n="comparePrices">Compare prices →</button>
+    <button class="btn light" onclick="go('post')" data-i18n="postSomething">+ Post something</button>
+  </div>
+  <div class="card banner green"><b>🛡️ <span data-i18n="noFakeTitle">No fake prices, jobs or listings</span></b>
+    <p class="muted" data-i18n="noFakeSub">NAIJA DAILY starts empty. Everything you see was submitted by a real user and carries a status: Pending, Community reported, Verified/Approved or Rejected — with its date.</p></div>
+  <h3 data-i18n="everyday">Everyday services</h3>
+  <div class="grid4" id="moduleTiles"></div>
+  <div class="grid" id="homeStats"></div>
+  <div class="row"><h3 data-i18n="latestPrices">Latest market price updates</h3><button class="chip" onclick="go('pricecheck')" data-i18n="seeAll">See all</button></div>
+  <div id="latest"></div>
+  <h3 data-i18n="popularProducts">Popular products</h3>
+  <div class="chips" id="recChips"></div>
+  <div class="card"><h3>✅ <span data-i18n="howVerify">How verification works</span></h3>
+    <p class="muted"><span class="pill pending">Pending</span> <span data-i18n="stPending">waiting for admin review</span><br>
+    <span class="pill community_reported">Community reported</span> <span data-i18n="stCommunity">submitted by a user, not yet checked</span><br>
+    <span class="pill verified">Verified / Approved</span> <span data-i18n="stVerified">checked by admin</span><br>
+    <span class="pill rejected">Rejected</span> <span data-i18n="stRejected">removed by admin — never shown publicly</span></p>
+    <p class="muted" data-i18n="stNote">Old prices keep their date and are never presented as today's price. Always confirm in the market before buying.</p></div>
+</section>
 
-<!-- SUBMIT -->
-<section class="screen" id="screen-submit"><h2>Submit Market Price</h2><div class="card">
-<label>Product</label><select id="subProduct"></select><label>Price (₦)</label><input id="subPrice" type="number" min="1" placeholder="e.g. 85000">
-<div class="grid"><div><label>Quantity</label><input id="subQty" type="number" value="1" min="0.1" step="0.1"></div><div><label>Unit</label><select id="subUnit"><option>kg</option><option>bag</option><option>litre</option><option>piece</option><option>basket</option><option>paint bucket</option><option>crate</option><option>tuber</option></select></div></div>
-<label>State</label><select id="subState"></select><label>Market</label><select id="subMarket"></select><label>Other market / city (optional)</label><input id="subOther" placeholder="Market name, city">
-<label>Note (optional)</label><textarea id="subNote" placeholder="e.g. foreign rice, wholesale price"></textarea>
-<p><button class="btn block" onclick="submitPrice()">Submit for verification</button></p><p class="muted">Your submission starts as <b>Pending</b>. Admin verifies before it is labelled Verified.</p></div></section>
+<section class="screen" id="screen-pricecheck" aria-label="PriceCheck">
+  <h2>🥘 NAIJA PRICECHECK</h2>
+  <p class="muted" data-i18n="priceSub">Compare the same product, in the same unit, across markets. Cheapest reported price is highlighted in gold.</p>
+  <div class="tabs">
+    <button class="on" onclick="go('pricecheck')" data-i18n="compare">Compare</button>
+    <button onclick="go('markets')" data-i18n="markets">Markets</button>
+    <button onclick="go('submit')" data-i18n="submitPrice">Submit price</button>
+  </div>
+  <div class="card">
+    <div class="filters">
+      <div><label for="cmpProduct" data-i18n="product">Product</label><select id="cmpProduct"></select></div>
+      <div><label for="cmpUnit" data-i18n="unit">Unit (same unit only)</label><select id="cmpUnit"></select></div>
+      <div><label for="cmpState" data-i18n="state">State</label><select id="cmpState"></select></div>
+      <div><label for="cmpStatus" data-i18n="status">Status</label><select id="cmpStatus">
+        <option value="">All shown statuses</option><option value="verified">Verified only</option>
+        <option value="community_reported">Community reported</option><option value="pending">Pending</option></select></div>
+    </div>
+    <p><button class="btn block" onclick="renderCompare()" data-i18n="compareBtn">Compare across markets</button></p>
+  </div>
+  <div id="compareOut"></div>
+  <h3 data-i18n="browseProducts">Browse products</h3>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="screen" id="screen-markets" aria-label="Markets">
+  <h2 data-i18n="marketDir">Market Directory</h2>
+  <p class="muted">Directory of well-known Nigerian markets. Prices appear only when users submit them — a listed market with no prices simply has no reports yet.</p>
+  <input id="marketSearch" data-i18n-ph="marketSearchPh" placeholder="Search market or city…" oninput="renderMarkets()" aria-label="Search markets">
+  <div id="marketList"></div>
+  <div class="card"><h3 data-i18n="marketMissing">Your market not listed?</h3>
+    <p class="muted">Submit a price and choose “Other market”, typing the market and city. Admin adds verified markets. All 36 states + FCT are supported.</p>
+    <button class="btn" onclick="go('submit')" data-i18n="submitPrice">Submit price</button></div>
+</section>
+
+<section class="screen" id="screen-submit" aria-label="Submit price">
+  <h2 data-i18n="submitPriceTitle">Submit Market Price</h2>
+  <div class="card">
+    <label for="subProduct" data-i18n="product">Product</label><select id="subProduct"></select>
+    <label for="subPrice" data-i18n="priceNaira">Price (₦)</label><input id="subPrice" type="number" min="1" inputmode="numeric" placeholder="e.g. 85000">
+    <div class="grid wide2">
+      <div><label for="subQty" data-i18n="quantity">Quantity</label><input id="subQty" type="number" value="1" min="0.1" step="0.1"></div>
+      <div><label for="subUnit" data-i18n="unit">Unit</label><select id="subUnit"></select></div>
+    </div>
+    <label for="subState" data-i18n="state">State</label><select id="subState"></select>
+    <label for="subMarket" data-i18n="market">Market</label><select id="subMarket"></select>
+    <label for="subOther" data-i18n="otherMarket">Other market / city (optional)</label><input id="subOther" placeholder="Market name, city">
+    <label for="subNote" data-i18n="note">Note (optional)</label><textarea id="subNote" placeholder="e.g. foreign rice, wholesale price"></textarea>
+    <p><button class="btn block" onclick="submitPrice()" data-i18n="submitVerify">Submit for verification</button></p>
+    <p class="muted" data-i18n="submitNote">Only submit a price you personally saw. Your submission starts as Pending / Community reported until admin verifies it.</p>
+  </div>
+</section>
+
+<section class="screen" id="screen-post" aria-label="Post">
+  <h2 data-i18n="postTitle">What do you want to post?</h2>
+  <p class="muted" data-i18n="postSub">Every post is reviewed. Nothing is published as “verified” without admin approval.</p>
+  <div class="grid wide2">
+    <button class="tile" onclick="go('submit')"><span>🥘</span><span data-i18n="submitPrice">Submit price</span><small data-i18n="postPriceSub">A market price you saw today</small></button>
+    <button class="tile" onclick="go('job-post')"><span>💼</span><span data-i18n="postJob">Post a job</span><small data-i18n="postJobSub">Employers &amp; recruiters</small></button>
+    <button class="tile" onclick="go('service-post')"><span>🛠️</span><span data-i18n="offerService">Offer a service</span><small data-i18n="postServiceSub">Artisans &amp; professionals</small></button>
+    <button class="tile" onclick="go('listing-post')"><span>🏪</span><span data-i18n="sellItem">Sell an item</span><small data-i18n="postSellSub">Marketplace vendors</small></button>
+  </div>
+  <div class="card banner"><b>⚠️ <span data-i18n="safetyTitle">Stay safe</span></b>
+    <p class="muted" data-i18n="safetySub">Never pay anyone who asks for money before a job, service or delivery. Meet in a public place and verify identity yourself — an “Approved” label means the post passed review, not that NAIJA DAILY guarantees the person.</p></div>
+</section>
+
+<!-- JOBS -->
+<section class="screen" id="screen-jobs" aria-label="Jobs">
+  <div class="row"><h2>💼 <span data-i18n="jobs">Jobs</span></h2><button class="btn goldb small" onclick="go('job-post')" data-i18n="postJob">Post a job</button></div>
+  <p class="muted" data-i18n="jobsSub">Real vacancies submitted by employers and approved by admin. No copied or invented jobs.</p>
+  <div class="card"><div class="filters">
+    <div><label for="jobSearch" data-i18n="search">Search</label><input id="jobSearch" placeholder="Title, company, skill…" oninput="renderJobs()"></div>
+    <div><label for="jobState" data-i18n="state">State</label><select id="jobState" onchange="renderJobs()"></select></div>
+    <div><label for="jobType" data-i18n="jobType">Job type</label><select id="jobType" onchange="renderJobs()"></select></div>
+    <div><label for="jobCat" data-i18n="category">Category</label><select id="jobCat" onchange="renderJobs()"></select></div>
+  </div></div>
+  <div id="jobList"></div>
+  <div class="card banner red"><b>🚫 <span data-i18n="jobScamTitle">Job scam warning</span></b>
+  <p class="muted" data-i18n="jobScamSub">A real employer will never ask you to pay for a job, training, uniform or “processing fee”. Report any job that asks for money.</p></div>
+</section>
+
+<section class="screen" id="screen-job-post" aria-label="Post a job">
+  <h2 data-i18n="postJobTitle">Post a Job</h2>
+  <div class="card">
+    <label for="jpTitle" data-i18n="jobTitle">Job title *</label><input id="jpTitle" placeholder="e.g. Shop Assistant">
+    <label for="jpCompany" data-i18n="employer">Employer / company *</label><input id="jpCompany" placeholder="Business or employer name">
+    <div class="grid wide2">
+      <div><label for="jpType" data-i18n="jobType">Job type</label><select id="jpType"></select></div>
+      <div><label for="jpCat" data-i18n="category">Category</label><select id="jpCat"></select></div>
+      <div><label for="jpState" data-i18n="state">State</label><select id="jpState"></select></div>
+      <div><label for="jpCity" data-i18n="city">City / area</label><input id="jpCity" placeholder="e.g. Ikeja"></div>
+      <div><label for="jpSalMin">Salary from (₦/month, optional)</label><input id="jpSalMin" type="number" min="0" inputmode="numeric" placeholder="Leave blank if negotiable"></div>
+      <div><label for="jpSalMax">Salary to (₦/month, optional)</label><input id="jpSalMax" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <label for="jpDesc" data-i18n="description">Description *</label><textarea id="jpDesc" placeholder="Duties, requirements, working hours…"></textarea>
+    <label for="jpContact" data-i18n="contactPublic">Contact for applicants (phone/WhatsApp/email)</label><input id="jpContact" placeholder="Shown publicly only after approval">
+    <label for="jpDeadline">Application deadline (optional)</label><input id="jpDeadline" type="date">
+    <p><button class="btn block" onclick="submitJob()" data-i18n="submitReview">Submit for review</button></p>
+    <p class="muted" data-i18n="reviewNote">Your post starts as Pending. It becomes public only after admin approval. Never charge applicants any fee.</p>
+  </div>
+</section>
+
+<!-- SERVICES / ARTISANS -->
+<section class="screen" id="screen-services" aria-label="Services">
+  <div class="row"><h2>🛠️ <span data-i18n="services">Services &amp; Artisans</span></h2><button class="btn goldb small" onclick="go('service-post')" data-i18n="offerService">Offer a service</button></div>
+  <p class="muted" data-i18n="servicesSub">Artisans and professionals who registered themselves and passed admin review.</p>
+  <div class="card"><div class="filters">
+    <div><label for="svcSearch" data-i18n="search">Search</label><input id="svcSearch" placeholder="Trade, name, area…" oninput="renderServices()"></div>
+    <div><label for="svcTrade" data-i18n="trade">Trade / profession</label><select id="svcTrade" onchange="renderServices()"></select></div>
+    <div><label for="svcState" data-i18n="state">State</label><select id="svcState" onchange="renderServices()"></select></div>
+    <div><label for="svcVerified" data-i18n="status">Status</label><select id="svcVerified" onchange="renderServices()"><option value="">All approved</option><option value="verified">Verified only</option></select></div>
+  </div></div>
+  <div class="chips" id="tradeChips"></div>
+  <div id="serviceList"></div>
+</section>
+
+<section class="screen" id="screen-service-post" aria-label="Offer a service">
+  <h2 data-i18n="offerServiceTitle">Offer Your Service</h2>
+  <div class="card">
+    <label for="spName" data-i18n="yourNameBiz">Your name / business name *</label><input id="spName" placeholder="e.g. Ade Plumbing Services">
+    <div class="grid wide2">
+      <div><label for="spTrade" data-i18n="trade">Trade / profession</label><select id="spTrade"></select></div>
+      <div><label for="spYears">Years of experience</label><input id="spYears" type="number" min="0" max="70" inputmode="numeric" placeholder="e.g. 5"></div>
+      <div><label for="spState" data-i18n="state">State</label><select id="spState"></select></div>
+      <div><label for="spCity" data-i18n="city">City / area you cover</label><input id="spCity" placeholder="e.g. Surulere &amp; environs"></div>
+    </div>
+    <label for="spDesc" data-i18n="description">Description *</label><textarea id="spDesc" placeholder="What you do, jobs you handle, availability…"></textarea>
+    <label for="spContact" data-i18n="contactPublic">Contact (phone/WhatsApp/email)</label><input id="spContact" placeholder="Shown publicly only after approval">
+    <p><button class="btn block" onclick="submitService()" data-i18n="submitReview">Submit for review</button></p>
+    <p class="muted" data-i18n="reviewNote">Your post starts as Pending. It becomes public only after admin approval.</p>
+  </div>
+</section>
+
+<!-- MARKETPLACE / VENDORS -->
+<section class="screen" id="screen-marketplace" aria-label="Marketplace">
+  <div class="row"><h2>🏪 <span data-i18n="marketplace">Marketplace</span></h2><button class="btn goldb small" onclick="go('listing-post')" data-i18n="sellItem">Sell an item</button></div>
+  <p class="muted" data-i18n="marketSub">Items listed by real vendors and approved by admin. Prices are the seller's asking price — confirm before paying.</p>
+  <div class="tabs">
+    <button id="mktTabItems" class="on" onclick="mktTab('items')" data-i18n="items">Items</button>
+    <button id="mktTabVendors" onclick="mktTab('vendors')" data-i18n="vendors">Vendors</button>
+  </div>
+  <div id="mktItems">
+    <div class="card"><div class="filters">
+      <div><label for="mktSearch" data-i18n="search">Search</label><input id="mktSearch" placeholder="Item or vendor…" oninput="renderListings()"></div>
+      <div><label for="mktCat" data-i18n="category">Category</label><select id="mktCat" onchange="renderListings()"></select></div>
+      <div><label for="mktState" data-i18n="state">State</label><select id="mktState" onchange="renderListings()"></select></div>
+      <div><label for="mktSort" data-i18n="sort">Sort</label><select id="mktSort" onchange="renderListings()"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    </div></div>
+    <div id="listingList"></div>
+  </div>
+  <div id="mktVendors" style="display:none"><div id="vendorList"></div></div>
+  <div class="card banner"><b>🤝 <span data-i18n="buySafeTitle">Buy safely</span></b>
+  <p class="muted" data-i18n="buySafeSub">Inspect before you pay. Prefer payment on delivery or meeting in a public place. NAIJA DAILY does not hold your money in this version.</p></div>
+</section>
+
+<section class="screen" id="screen-listing-post" aria-label="Sell an item">
+  <h2 data-i18n="sellTitle">Sell an Item</h2>
+  <div class="card">
+    <label for="lpTitle" data-i18n="itemTitle">Item title *</label><input id="lpTitle" placeholder="e.g. 5kVA Generator (fairly used)">
+    <div class="grid wide2">
+      <div><label for="lpCat" data-i18n="category">Category</label><select id="lpCat"></select></div>
+      <div><label for="lpCondition" data-i18n="condition">Condition</label><select id="lpCondition"><option>New</option><option>Fairly used</option><option>Used</option></select></div>
+      <div><label for="lpPrice" data-i18n="priceNaira">Price (₦) *</label><input id="lpPrice" type="number" min="1" inputmode="numeric" placeholder="Your asking price"></div>
+      <div><label for="lpNegotiable">Negotiable?</label><select id="lpNegotiable"><option value="no">Fixed price</option><option value="yes">Negotiable</option></select></div>
+      <div><label for="lpState" data-i18n="state">State</label><select id="lpState"></select></div>
+      <div><label for="lpCity" data-i18n="city">City / area</label><input id="lpCity" placeholder="e.g. Onitsha"></div>
+    </div>
+    <label for="lpVendor" data-i18n="vendorName">Vendor / shop name *</label><input id="lpVendor" placeholder="Your name or shop name">
+    <label for="lpDesc" data-i18n="description">Description *</label><textarea id="lpDesc" placeholder="Details, quantity available, delivery options…"></textarea>
+    <label for="lpContact" data-i18n="contactPublic">Contact (phone/WhatsApp/email)</label><input id="lpContact" placeholder="Shown publicly only after approval">
+    <p><button class="btn block" onclick="submitListing()" data-i18n="submitReview">Submit for review</button></p>
+    <p class="muted" data-i18n="reviewNote">Your post starts as Pending. It becomes public only after admin approval.</p>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="screen" id="screen-budget" aria-label="Budget">
+  <h2>👛 <span data-i18n="budget">My Budget</span></h2>
+  <div class="card banner green"><b>🔒 <span data-i18n="budgetPrivateTitle">Private — stays on this device</span></b>
+  <p class="muted" data-i18n="budgetPrivateSub">Your budget is stored only in this browser. It is never uploaded, shared or shown to admin. This is a simple tracker, not financial advice.</p></div>
+  <div class="card">
+    <label for="budMonth" data-i18n="month">Month</label><input id="budMonth" type="month" onchange="renderBudget()">
+    <div class="grid">
+      <div class="card stat"><small data-i18n="income">Income</small><div class="num" id="budIncome">₦0</div></div>
+      <div class="card stat"><small data-i18n="expenses">Expenses</small><div class="num" id="budExpense">₦0</div></div>
+      <div class="card stat"><small data-i18n="balance">Balance</small><div class="num" id="budBalance">₦0</div></div>
+    </div>
+    <p class="muted" id="budHint"></p>
+    <h3 data-i18n="byCategory">Spending by category</h3>
+    <div id="budCats"></div>
+  </div>
+  <div class="card">
+    <h3 data-i18n="addEntry">Add income / expense</h3>
+    <div class="grid wide2">
+      <div><label for="budType" data-i18n="type">Type</label><select id="budType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+      <div><label for="budCat" data-i18n="category">Category</label><select id="budCat"></select></div>
+      <div><label for="budAmount" data-i18n="amount">Amount (₦) *</label><input id="budAmount" type="number" min="1" inputmode="numeric" placeholder="e.g. 15000"></div>
+      <div><label for="budDate" data-i18n="date">Date</label><input id="budDate" type="date"></div>
+    </div>
+    <label for="budNote" data-i18n="note">Note (optional)</label><input id="budNote" placeholder="e.g. Rice and provisions">
+    <p><button class="btn block" onclick="addBudget()" data-i18n="addEntryBtn">Add entry</button></p>
+  </div>
+  <h3 data-i18n="entries">Entries</h3>
+  <div id="budList"></div>
+  <div class="card">
+    <button class="btn light block" onclick="exportBudget()" data-i18n="exportBudget">Export my budget (JSON)</button><p></p>
+    <button class="btn danger block" onclick="clearBudget()" data-i18n="clearBudget">Delete all my budget data</button>
+  </div>
+</section>
+
+<!-- AI ASSISTANT (PLACEHOLDER) -->
+<section class="screen" id="screen-ai" aria-label="AI assistant">
+  <h2>🤖 <span data-i18n="aiTitle">AI Assistant</span> <span class="pill pending" data-i18n="comingSoon">Coming soon</span></h2>
+  <div class="card banner">
+    <b>⚠️ <span data-i18n="aiWarnTitle">Placeholder — not verified, not connected</span></b>
+    <p class="muted" data-i18n="aiWarnSub">The AI assistant is not live yet. Nothing here is AI-generated advice, and no answer here is verified. For prices, always use PriceCheck and check the Verified label and date. The buttons below simply take you to the right part of the app.</p>
+  </div>
+  <div class="chips">
+    <button class="chip" onclick="aiAsk('prices')" data-i18n="aiQ1">How do I compare market prices?</button>
+    <button class="chip" onclick="aiAsk('jobs')" data-i18n="aiQ2">How do I find a job?</button>
+    <button class="chip" onclick="aiAsk('artisan')" data-i18n="aiQ3">How do I find an artisan?</button>
+    <button class="chip" onclick="aiAsk('budget')" data-i18n="aiQ4">How do I plan my budget?</button>
+    <button class="chip" onclick="aiAsk('sell')" data-i18n="aiQ5">How do I sell an item?</button>
+  </div>
+  <div class="chat" id="aiChat" aria-live="polite"></div>
+  <form class="search" onsubmit="event.preventDefault();aiSend()">
+    <input id="aiInput" data-i18n-ph="aiPh" placeholder="Ask how to use NAIJA DAILY…" aria-label="Ask">
+    <button class="btn" type="submit" data-i18n="send">Send</button>
+  </form>
+  <p class="muted small" data-i18n="aiFoot">When AI launches, answers will be labelled as AI-generated and checked against verified NAIJA DAILY data. Until then, treat this screen as a help guide only.</p>
+</section>
 
 <!-- SAVED -->
-<section class="screen" id="screen-saved"><h2>Saved</h2><div id="savedList"></div></section>
+<section class="screen" id="screen-saved" aria-label="Saved">
+  <h2>🔖 <span data-i18n="saved">Saved</span></h2>
+  <p class="muted" data-i18n="savedSub">Products, jobs, services and items you saved on this device.</p>
+  <div id="savedList"></div>
+</section>
 
 <!-- PROFILE -->
-<section class="screen" id="screen-profile"><div class="card"><div class="listitem"><div class="avatar">👤</div><div><h3 id="profName" style="margin:0">Guest</h3><small id="profMeta">Sign in to sync across devices</small></div></div>
-<p><button class="btn block" onclick="go('auth')">Sign in / Register</button></p></div>
-<div class="card">
-<button class="btn light block" onclick="go('notifications')">🔔 Notifications</button><p></p>
-<button class="btn light block" onclick="go('settings')">⚙️ Settings & Language</button><p></p>
-<button class="btn light block" onclick="go('admin')">🛡️ Admin Verification</button><p></p>
-<button class="btn light block" onclick="go('help')">❓ Help, Privacy & Terms</button></div>
-<div class="card"><h3>My submissions</h3><div id="mySubs"></div></div></section>
+<section class="screen" id="screen-profile" aria-label="Profile">
+  <div class="card"><div class="listitem"><div class="avatar" aria-hidden="true">👤</div>
+    <div style="flex:1"><h3 id="profName" style="margin:0">Guest</h3><small id="profMeta" class="muted">Sign in to post and save across the app</small></div></div>
+    <p><button class="btn block" id="profAuthBtn" onclick="go('auth')">Sign in / Register</button></p>
+    <button class="btn light block" id="signOutBtn" style="display:none" onclick="signOut()" data-i18n="signOut">Sign out</button>
+  </div>
+  <div class="card" id="editProfileCard" style="display:none">
+    <h3 data-i18n="editProfile">Edit profile</h3>
+    <label for="profEditName" data-i18n="fullName">Full name</label><input id="profEditName">
+    <label for="profEditState" data-i18n="state">State</label><select id="profEditState"></select>
+    <p><button class="btn block" onclick="saveProfile()" data-i18n="saveProfile">Save profile</button></p>
+  </div>
+  <div class="card">
+    <button class="btn light block" onclick="go('saved')">🔖 <span data-i18n="saved">Saved</span></button><p></p>
+    <button class="btn light block" onclick="go('notifications')">🔔 <span data-i18n="notifications">Notifications</span></button><p></p>
+    <button class="btn light block" onclick="go('budget')">👛 <span data-i18n="budget">My Budget</span></button><p></p>
+    <button class="btn light block" onclick="go('settings')">⚙️ <span data-i18n="settings">Settings &amp; Language</span></button><p></p>
+    <button class="btn light block" onclick="go('admin')">🛡️ <span data-i18n="admin">Admin Dashboard</span></button><p></p>
+    <button class="btn light block" onclick="go('help')">❓ <span data-i18n="help">Help, Privacy &amp; Terms</span></button>
+  </div>
+  <div class="card"><h3 data-i18n="mySubmissions">My submissions</h3><div id="mySubs"></div></div>
+</section>
 
 <!-- NOTIFICATIONS -->
-<section class="screen" id="screen-notifications"><h2>Notifications</h2><div id="notifList"></div></section>
+<section class="screen" id="screen-notifications" aria-label="Notifications">
+  <div class="row"><h2>🔔 <span data-i18n="notifications">Notifications</span></h2>
+  <button class="chip" onclick="markAllRead()" data-i18n="markRead">Mark all read</button></div>
+  <p class="muted" data-i18n="notifSub">Updates about your submissions and account on this device. Push notifications come with the live app.</p>
+  <div id="notifList"></div>
+</section>
 
 <!-- SETTINGS -->
-<section class="screen" id="screen-settings"><h2>Settings</h2><div class="card"><label>Language</label><select onchange="setLang(this.value);document.getElementById('langSel').value=this.value"><option value="en">English</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="ha">Hausa</option></select>
-<label>Preferred state</label><select id="setState"></select><label>Price alerts</label><select><option>On — saved products</option><option>Off</option></select>
-<p><button class="btn block" onclick="toast('Settings saved')">Save settings</button></p>
-<button class="btn light block" onclick="if(confirm('Delete local account data?')){localStorage.clear();location.reload()}">Delete my local data</button></div></section>
+<section class="screen" id="screen-settings" aria-label="Settings">
+  <h2>⚙️ <span data-i18n="settings">Settings</span></h2>
+  <div class="card">
+    <label for="setLang" data-i18n="language">Language</label>
+    <select id="setLang" onchange="setLang(this.value)">
+      <option value="en">English</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="ha">Hausa</option>
+    </select>
+    <p class="muted small">UI strings are available in English, Yorùbá, Igbo and Hausa. User-submitted content stays in the language it was written.</p>
+    <label for="setState" data-i18n="preferredState">Preferred state</label><select id="setState"></select>
+    <h3 data-i18n="alertPrefs">Alert preferences (this device)</h3>
+    <div class="switchrow"><span data-i18n="priceAlerts">Price alerts for saved products</span><input type="checkbox" id="setPriceAlerts"></div>
+    <div class="switchrow"><span data-i18n="jobAlerts">New job alerts</span><input type="checkbox" id="setJobAlerts"></div>
+    <div class="switchrow"><span data-i18n="submissionAlerts">Updates on my submissions</span><input type="checkbox" id="setSubAlerts"></div>
+    <p><button class="btn block" onclick="saveSettings()" data-i18n="saveSettings">Save settings</button></p>
+  </div>
+  <div class="card">
+    <h3 data-i18n="yourData">Your data on this device</h3>
+    <p class="muted" data-i18n="yourDataSub">This prototype stores your profile, submissions, saved items and private budget in this browser only.</p>
+    <button class="btn light block" onclick="exportAll()" data-i18n="exportData">Export my data (JSON)</button><p></p>
+    <button class="btn danger block" onclick="deleteLocalData()" data-i18n="deleteData">Delete all my local data</button>
+  </div>
+</section>
 
 <!-- ADMIN -->
-<section class="screen" id="screen-admin"><h2>Admin Verification</h2><div class="grid"><div class="card"><small>Pending</small><div class="price" id="admPending">0</div></div><div class="card"><small>Verified</small><div class="price" id="admVerified">0</div></div><div class="card"><small>Markets</small><div class="price" id="admMarkets">0</div></div><div class="card"><small>Products</small><div class="price" id="admProducts">0</div></div></div><div id="adminList"></div><p class="muted">Demo admin on this device. Production admin uses Supabase roles + Row Level Security.</p></section>
+<section class="screen" id="screen-admin" aria-label="Admin dashboard">
+  <h2>🛡️ <span data-i18n="admin">Admin Dashboard</span></h2>
+  <div class="card banner"><b>Prototype admin — this device only</b>
+  <p class="muted">This screen moderates submissions stored in this browser so the full flow can be tested. In production, admin access must be role-gated on the server (Supabase roles + Row Level Security) and never exposed to regular users. Private budget data is never shown here.</p></div>
+  <div class="grid" id="adminStats"></div>
+  <div class="tabs" id="adminTabs">
+    <button data-atab="prices" class="on" onclick="adminTab('prices')">Prices</button>
+    <button data-atab="jobs" onclick="adminTab('jobs')">Jobs</button>
+    <button data-atab="services" onclick="adminTab('services')">Services</button>
+    <button data-atab="listings" onclick="adminTab('listings')">Listings</button>
+  </div>
+  <div id="adminList"></div>
+  <div class="card">
+    <h3>Catalogue</h3>
+    <div class="kv"><span>Markets in directory</span><b id="admMarkets">0</b></div>
+    <div class="kv"><span>Products in catalogue</span><b id="admProducts">0</b></div>
+    <div class="kv"><span>States supported</span><b>36 + FCT</b></div>
+    <p class="muted small">Sponsored placements, when introduced, must be clearly labelled “Sponsored” and must never be disguised as the cheapest verified price.</p>
+  </div>
+</section>
 
 <!-- HELP -->
-<section class="screen" id="screen-help"><h2>Help & Support</h2><div class="card"><h3>FAQ</h3><p><b>Are prices guaranteed?</b><br><span class="muted">No. Check the date and Verified/Community label, and confirm in the market before buying.</span></p><p><b>Why compare same unit?</b><br><span class="muted">A bag and a kilogram are not equivalent, so NAIJA DAILY never mixes them.</span></p><p><b>Report wrong price</b><br><span class="muted">Tap Report on any price. Admin investigates.</span></p></div>
-<div class="card"><h3>Privacy Policy</h3><p class="muted">We collect only account, location preference and price submissions needed to run the service, in line with the Nigerian Data Protection Act. Personal budget data stays private. You can delete your local data in Settings.</p><h3>Terms</h3><p class="muted">Submit only prices you personally observed. Misleading submissions may be rejected. Sponsored listings, when introduced, will be clearly labelled and never disguised as cheapest verified prices.</p><p class="muted">Owner: ORACLE OG PROCONNECT HUB • oracleogproconnect.com.ng</p></div></section>
+<section class="screen" id="screen-help" aria-label="Help">
+  <h2 data-i18n="helpTitle">Help &amp; Support</h2>
+  <div class="card"><h3>FAQ</h3>
+    <p><b>Are prices guaranteed?</b><br><span class="muted">No. Check the date and the Verified / Community reported label, and confirm in the market before buying.</span></p>
+    <p><b>Why compare the same unit only?</b><br><span class="muted">A bag and a kilogram are not equivalent, so NAIJA DAILY never mixes them.</span></p>
+    <p><b>Why is my job/service/listing not public yet?</b><br><span class="muted">It is Pending admin review. You can see it under Profile → My submissions with its status.</span></p>
+    <p><b>Is my budget private?</b><br><span class="muted">Yes. In this version it never leaves your device and admin cannot see it.</span></p>
+    <p><b>Report a wrong price or a scam</b><br><span class="muted">Tap Report on any price, job, service or listing. Admin investigates reported items first.</span></p>
+  </div>
+  <div class="card"><h3>Privacy Policy</h3>
+    <p class="muted">We collect only the account details, location preference and submissions needed to run the service, in line with the Nigeria Data Protection Act. Personal budget data stays private on your device in this version. You can export or delete your local data in Settings at any time.</p>
+    <h3>Terms</h3>
+    <p class="muted">Submit only prices you personally observed and jobs, services and items that are real. Never charge job applicants a fee. Misleading submissions may be rejected and repeat offenders removed. Sponsored listings, when introduced, will be clearly labelled.</p>
+    <p class="muted">Owner: ORACLE OG PROCONNECT HUB • oracleogproconnect.com.ng</p></div>
+</section>
 </main>
 
-<nav id="bottomNav">
-<button data-nav="home" class="active" onclick="go('home')"><span>🏠</span><i data-i18n="home">Home</i></button>
-<button data-nav="explore" onclick="go('explore')"><span>🔎</span><i data-i18n="explore">Explore</i></button>
-<button data-nav="submit" onclick="go('submit')"><span>➕</span><i data-i18n="submit">Submit</i></button>
-<button data-nav="saved" onclick="go('saved')"><span>🔖</span><i data-i18n="saved">Saved</i></button>
-<button data-nav="profile" onclick="go('profile')"><span>👤</span><i data-i18n="profile">Profile</i></button></nav>
-</div><div class="toast" id="toast"></div>
+<footer>NAIJA DAILY — One App. Everyday Solutions.<br>ORACLE OG PROCONNECT HUB • No fake prices, jobs or listings.</footer>
+
+<nav id="bottomNav" aria-label="Main">
+  <button data-nav="home" class="active" onclick="go('home')"><span aria-hidden="true">🏠</span><i data-i18n="home">Home</i></button>
+  <button data-nav="pricecheck" onclick="go('pricecheck')"><span aria-hidden="true">🥘</span><i data-i18n="prices">Prices</i></button>
+  <button data-nav="post" class="postbtn" onclick="go('post')"><span aria-hidden="true">＋</span><i data-i18n="post">Post</i></button>
+  <button data-nav="saved" onclick="go('saved')"><span aria-hidden="true">🔖</span><i data-i18n="saved">Saved</i></button>
+  <button data-nav="profile" onclick="go('profile')"><span aria-hidden="true">👤</span><i data-i18n="profile">Profile</i></button>
+</nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+"use strict";
+/* NAIJA DAILY web app (prototype data layer).
+   No fake data: every price/job/service/listing below starts EMPTY and is
+   filled only by user submissions kept in localStorage on this device.
+   Production replaces this layer with Supabase (see docs/ARCHITECTURE.md). */
 const STATES=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
-const MARKETS=[["Mile 12 Market","Lagos","Lagos"],["Oyingbo Market","Lagos","Lagos"],["Balogun Market","Lagos","Lagos"],["Onitsha Main Market","Onitsha","Anambra"],["Ariaria Market","Aba","Abia"],["Bodija Market","Ibadan","Oyo"],["Wuse Market","Abuja","FCT"],["Garki Market","Abuja","FCT"],["Kano Central Market","Kano","Kano"],["Kaduna Central Market","Kaduna","Kaduna"],["Oil Mill Market","Port Harcourt","Rivers"],["New Benin Market","Benin City","Edo"],["Oja Oba Market","Ilorin","Kwara"],["Terminus Market","Jos","Plateau"],["Maiduguri Monday Market","Maiduguri","Borno"]];
-const PRODUCTS=[["Rice","🍚"],["Beans","🫘"],["Garri","🥣"],["Yam","🍠"],["Tomatoes","🍅"],["Pepper","🌶️"],["Onions","🧅"],["Palm Oil","🛢️"],["Groundnut Oil","🧴"],["Eggs","🥚"],["Chicken","🍗"],["Fish","🐟"],["Bread","🍞"],["Sugar","🍬"],["Flour","🌾"],["Semovita","🥡"],["Milk","🥛"],["Salt","🧂"]];
-const I18N={en:{home:"Home",explore:"Explore",submit:"Submit",saved:"Saved",profile:"Profile",title:"Find affordable food near you"},yo:{home:"Ilé",explore:"Ṣàwárí",submit:"Fi ránṣẹ́",saved:"Tí a fipamọ́",profile:"Àkọọ́lẹ̀",title:"Wá oúnjẹ olówó pọ́ọ́kú nítòsí rẹ"},ig:{home:"Ụlọ",explore:"Chọọ",submit:"Zipu",saved:"Echekwara",profile:"Profaịlụ",title:"Chọta nri dị ọnụ ala nso gị"},ha:{home:"Gida",explore:"Bincika",submit:"Aika",saved:"Ajiye",profile:"Bayani",title:"Nemi abinci mai araha kusa da kai"}};
-let reports=JSON.parse(localStorage.getItem('nd_reports')||'[]'),saved=JSON.parse(localStorage.getItem('nd_saved')||'[]'),user=JSON.parse(localStorage.getItem('nd_user')||'null');
-const $=id=>document.getElementById(id),fmt=n=>'₦'+Number(n).toLocaleString('en-NG');
-function save(){localStorage.setItem('nd_reports',JSON.stringify(reports));localStorage.setItem('nd_saved',JSON.stringify(saved))}
-function toast(m){let t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-function go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('screen-'+s).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===s));window.scrollTo(0,0);renderAll()}
-function soon(n){toast(n+' module coming soon — PriceCheck is live first')}
-function fill(sel,arr,all){sel.innerHTML=(all?'<option value="">All</option>':'')+arr.map(x=>`<option>${x}</option>`).join('')}
-function init(){['authState','subState','setState'].forEach(id=>fill($(id),STATES));fill($('cmpState'),STATES,true);$('authState').value='Lagos';$('subState').value='Lagos';
-let po=PRODUCTS.map(p=>`<option>${p[0]}</option>`).join('');$('cmpProduct').innerHTML=po;$('subProduct').innerHTML=po;
-$('subMarket').innerHTML=MARKETS.map(m=>`<option>${m[0]} — ${m[1]}, ${m[2]}</option>`).join('')+'<option>Other market</option>';
-$('recChips').innerHTML=PRODUCTS.slice(0,10).map(p=>`<button class="chip" onclick="pickProduct('${p[0]}')">${p[1]} ${p[0]}</button>`).join('');
-$('productGrid').innerHTML=PRODUCTS.map(p=>`<button class="tile" onclick="pickProduct('${p[0]}')"><span>${p[1]}</span><b>${p[0]}</b><br><small>${reports.filter(r=>r.product===p[0]&&r.status!=='rejected').length} price report(s)</small></button>`).join('');
-if(user){$('profName').textContent=user.name;$('profMeta').textContent=user.id+' • '+user.state}
-renderAll();
-setTimeout(()=>{$('splash').classList.add('hide');if(!localStorage.getItem('nd_seen'))go('onboarding')},1400)}
-let ob=0;const OBS=[["🛒","Know market prices before you go","Compare community-reported and verified prices across Nigerian markets. No fake prices — every price shows its date and status."],["⚖️","Compare fairly, same unit","Bag vs bag, kilo vs kilo. We never compare different quantities as if they are equal."],["🤝","Help your community","Submit prices you saw today. Admin verifies them so everyone can shop smarter."]];
-function nextOnboard(){ob++;if(ob>=OBS.length){go('auth');return}$('obIcon').textContent=OBS[ob][0];$('obTitle').textContent=OBS[ob][1];$('obText').textContent=OBS[ob][2];$('obBar').style.width=((ob+1)/3*100)+'%'}
-function finishOnboard(){localStorage.setItem('nd_seen','1');go('home')}
-function doAuth(){let n=$('authName').value.trim(),i=$('authId').value.trim();if(!n||!i||$('authPass').value.length<4)return toast('Enter name, email/phone and password (4+ chars)');user={name:n,id:i,state:$('authState').value};localStorage.setItem('nd_user',JSON.stringify(user));localStorage.setItem('nd_seen','1');init();go('home');toast('Welcome, '+n+' 🎉')}
-function pickProduct(p){$('cmpProduct').value=p;go('explore');renderCompare()}
-function searchGo(){let q=$('globalSearch').value.toLowerCase();let p=PRODUCTS.find(x=>x[0].toLowerCase().includes(q));if(p)pickProduct(p[0]);else toast('Product not found — try rice, beans, garri…')}
-function statusPill(s){return `<span class="pill ${s}">${s.replace('_',' ')}</span>`}
-function card(r,cheapest){return `<div class="card" style="${cheapest?'border:2px solid #d4af37':''}"><div class="row"><div><b>${r.product}</b> ${cheapest?'<span class="pill">🏆 Cheapest reported</span>':''}<br><small>${r.market} • ${r.state}</small></div><div class="price">${fmt(r.price)}</div></div><p class="muted">per ${r.qty} ${r.unit} • ${new Date(r.at).toLocaleString('en-NG')} • by ${r.by||'Community'}<br>${statusPill(r.status)} ${r.note||''}</p><button class="chip" onclick="toggleSave('${r.product}')">🔖 Save product</button> <button class="chip" onclick="reportPrice('${r.id}')">⚠️ Report</button></div>`}
-function renderCompare(){let p=$('cmpProduct').value,u=$('cmpUnit').value,st=$('cmpState').value;let list=reports.filter(r=>r.product===p&&r.unit===u&&r.status!=='rejected'&&(!st||r.state===st)).sort((a,b)=>(a.price/a.qty)-(b.price/b.qty));
-$('compareOut').innerHTML=list.length?`<h3>${p} per ${u} — ${list.length} market(s)</h3>`+list.map((r,i)=>card(r,i===0)).join(''):`<div class="card" style="text-align:center"><div class="big">🧺</div><h3>No ${p} prices yet${st?' in '+st:''}</h3><p class="muted">We do not invent market prices. Be the first to submit a real price you saw today.</p><button class="btn" onclick="go('submit')">Submit ${p} price</button></div>`}
-function renderMarkets(){let q=($('marketSearch').value||'').toLowerCase();$('marketList').innerHTML=MARKETS.filter(m=>m.join(' ').toLowerCase().includes(q)).map(m=>`<div class="card listitem"><div class="avatar">🏪</div><div style="flex:1"><b>${m[0]}</b><br><small>${m[1]}, ${m[2]} State</small></div><button class="chip" onclick="selectMarket('${m[0]}','${m[1]}','${m[2]}')">Use</button></div>`).join('')||'<div class="card">No market found.</div>'}
-function selectMarket(n,c,s){$('locLabel').textContent=s+' • '+n;$('subState').value=s;toast(n+' selected');go('home')}
-function submitPrice(){let price=+$('subPrice').value;if(!price)return toast('Enter the price you saw');let market=$('subMarket').value;if(market==='Other market')market=$('subOther').value.trim()||'Other market';
-reports.unshift({id:Date.now(),product:$('subProduct').value,price,qty:+$('subQty').value||1,unit:$('subUnit').value,state:$('subState').value,market,note:$('subNote').value,by:user?user.name:'Guest',status:'pending',at:new Date().toISOString()});save();toast('Submitted ✅ Pending admin verification');go('explore');renderCompare()}
-function toggleSave(p){saved=saved.includes(p)?saved.filter(x=>x!==p):[...saved,p];save();toast(saved.includes(p)?p+' saved 🔖':p+' removed');renderAll()}
-function reportPrice(id){let r=reports.find(x=>x.id==id);if(r){r.reported=(r.reported||0)+1;save();toast('Reported. Admin will investigate.');renderAll()}}
-function adminAct(id,st){let r=reports.find(x=>x.id==id);if(r)r.status=st;save();toast('Marked '+st);renderAll()}
-function setLang(l){let d=I18N[l];document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=d[e.dataset.i18n]);$('homeTitle').textContent=d.title;toast('Language: '+l.toUpperCase())}
-function renderAll(){
-$('latest').innerHTML=reports.filter(r=>r.status!=='rejected').slice(0,3).map(r=>card(r)).join('')||'<div class="card" style="text-align:center"><div class="big">📍</div><h3>No prices submitted yet</h3><p class="muted">Real community prices will appear here with date and verification status.</p><button class="btn" onclick="go(\'submit\')">Submit first price</button></div>';
-$('savedList').innerHTML=saved.length?saved.map(p=>`<div class="card row"><b>${p}</b><button class="chip" onclick="pickProduct('${p}')">Compare</button></div>`).join(''):'<div class="card">No saved products yet. Tap 🔖 on any product.</div>';
-$('mySubs').innerHTML=reports.slice(0,5).map(r=>`<p>${r.product} — ${fmt(r.price)} ${statusPill(r.status)}</p>`).join('')||'<p class="muted">No submissions yet.</p>';
-$('notifList').innerHTML=`<div class="card">🔔 <b>Welcome to NAIJA DAILY</b><br><small>Price alerts for saved products will appear here.</small></div>`+reports.filter(r=>r.status==='verified').slice(0,5).map(r=>`<div class="card">✅ Verified: ${r.product} ${fmt(r.price)} at ${r.market}</div>`).join('');
-$('admPending').textContent=reports.filter(r=>r.status==='pending').length;$('admVerified').textContent=reports.filter(r=>r.status==='verified').length;$('admMarkets').textContent=MARKETS.length;$('admProducts').textContent=PRODUCTS.length;
-$('adminList').innerHTML=reports.length?reports.map(r=>`<div class="card"><b>${r.product}</b> ${fmt(r.price)} / ${r.qty} ${r.unit}<br><small>${r.market}, ${r.state} • ${new Date(r.at).toLocaleString()} ${r.reported?'• ⚠️ '+r.reported+' report(s)':''}</small><p>${statusPill(r.status)}</p><button class="btn" onclick="adminAct('${r.id}','verified')">✓ Verify</button> <button class="chip" onclick="adminAct('${r.id}','community_reported')">Community</button> <button class="chip" onclick="adminAct('${r.id}','rejected')">✕ Reject</button></div>`).join(''):'<div class="card">No submissions to verify yet.</div>';
-renderMarkets();renderCompare();
-$('productGrid').innerHTML=PRODUCTS.map(p=>`<button class="tile" onclick="pickProduct('${p[0]}')"><span>${p[1]}</span><b>${p[0]}</b><br><small>${reports.filter(r=>r.product===p[0]&&r.status!=='rejected').length} report(s)</small></button>`).join('')}
-init();
-</script></body></html>
+/* Structural directory of well-known markets only — no prices attached. */
+const MARKETS=[["Mile 12 Market","Lagos","Lagos"],["Oyingbo Market","Lagos","Lagos"],["Balogun Market","Lagos","Lagos"],["Alaba International Market","Lagos","Lagos"],["Onitsha Main Market","Onitsha","Anambra"],["Ariaria Market","Aba","Abia"],["Bodija Market","Ibadan","Oyo"],["Wuse Market","Abuja","FCT"],["Garki Market","Abuja","FCT"],["Kano Central Market","Kano","Kano"],["Kaduna Central Market","Kaduna","Kaduna"],["Oil Mill Market","Port Harcourt","Rivers"],["New Benin Market","Benin City","Edo"],["Oja Oba Market","Ilorin","Kwara"],["Terminus Market","Jos","Plateau"],["Maiduguri Monday Market","Maiduguri","Borno"],["Ogbete Main Market","Enugu","Enugu"],["Sabo Market","Abeokuta","Ogun"]];
+const PRODUCTS=[["Rice","🍚"],["Beans","🫘"],["Garri","🥣"],["Yam","🍠"],["Tomatoes","🍅"],["Pepper","🌶️"],["Onions","🧅"],["Palm Oil","🛢️"],["Groundnut Oil","🧴"],["Eggs","🥚"],["Chicken","🍗"],["Fish","🐟"],["Bread","🍞"],["Sugar","🍬"],["Flour","🌾"],["Semovita","🥡"],["Milk","🥛"],["Salt","🧂"],["Maize","🌽"],["Potatoes","🥔"]];
+const UNITS=["kg","bag","litre","piece","basket","paint bucket","crate","tuber","bunch","carton"];
+const JOB_TYPES=["Full-time","Part-time","Contract","Internship","Apprenticeship","Remote","Daily / Casual"];
+const JOB_CATS=["Sales & Retail","Hospitality","Driving & Logistics","Domestic Work","Construction","Office & Admin","Teaching","Healthcare","Technology","Agriculture","Security","Other"];
+const TRADES=["Plumber","Electrician","Carpenter","Tailor / Fashion Designer","Mechanic","Painter","Tiler","Welder","Hair Stylist / Barber","Makeup Artist","Caterer","Cleaner","Generator Technician","AC / Fridge Technician","Phone / Laptop Repair","Photographer","Event Planner","Tutor","Other"];
+const MKT_CATS=["Phones & Electronics","Fashion","Home & Furniture","Food & Provisions","Vehicles & Parts","Beauty","Agriculture","Building Materials","Other"];
+const BUDGET_CATS=["Food & Provisions","Transport","Rent & Housing","Bills & Utilities","Data & Airtime","School & Children","Health","Business","Family Support","Savings","Salary / Wages","Other Income","Other"];
+const MODULES=[["pricecheck","🥘","prices"],["jobs","💼","jobs"],["services","🛠️","servicesShort"],["marketplace","🏪","marketplace"],["budget","👛","budget"],["ai","🤖","aiTitle"],["markets","📍","markets"],["saved","🔖","saved"],["notifications","🔔","notifications"]];
+
+const I18N={
+en:{home:"Home",prices:"Prices",post:"Post",saved:"Saved",profile:"Profile",search:"Search",searchPh:"Search products, markets, jobs, services…",continue:"Continue",skip:"Skip",
+welcome:"Welcome to NAIJA DAILY",authSub:"Create a free account to submit prices, post jobs and services, sell in the marketplace and save items.",register:"Register",signin:"Sign in",forgot:"Forgot password",fullName:"Full name",emailPhone:"Email or phone",password:"Password",state:"State",guest:"Continue as guest",signOut:"Sign out",
+heroTitle:"Everyday solutions for Nigeria",heroSub:"Market prices, jobs, trusted services, marketplace and budgeting — in one app, with honest labels on everything.",comparePrices:"Compare prices →",postSomething:"+ Post something",
+noFakeTitle:"No fake prices, jobs or listings",noFakeSub:"NAIJA DAILY starts empty. Everything you see was submitted by a real user and carries a status: Pending, Community reported, Verified/Approved or Rejected — with its date.",
+everyday:"Everyday services",latestPrices:"Latest market price updates",seeAll:"See all",popularProducts:"Popular products",howVerify:"How verification works",
+stPending:"waiting for admin review",stCommunity:"submitted by a user, not yet checked",stVerified:"checked by admin",stRejected:"removed by admin — never shown publicly",
+stNote:"Old prices keep their date and are never presented as today's price. Always confirm in the market before buying.",
+priceSub:"Compare the same product, in the same unit, across markets. Cheapest reported price is highlighted in gold.",compare:"Compare",markets:"Markets",submitPrice:"Submit price",product:"Product",unit:"Unit (same unit only)",status:"Status",compareBtn:"Compare across markets",browseProducts:"Browse products",
+marketDir:"Market Directory",marketSearchPh:"Search market or city…",marketMissing:"Your market not listed?",submitPriceTitle:"Submit Market Price",priceNaira:"Price (₦)",quantity:"Quantity",market:"Market",otherMarket:"Other market / city (optional)",note:"Note (optional)",submitVerify:"Submit for verification",
+submitNote:"Only submit a price you personally saw. Your submission starts as Pending / Community reported until admin verifies it.",
+postTitle:"What do you want to post?",postSub:"Every post is reviewed. Nothing is published as “verified” without admin approval.",postJob:"Post a job",offerService:"Offer a service",sellItem:"Sell an item",
+postPriceSub:"A market price you saw today",postJobSub:"Employers & recruiters",postServiceSub:"Artisans & professionals",postSellSub:"Marketplace vendors",
+safetyTitle:"Stay safe",safetySub:"Never pay anyone who asks for money before a job, service or delivery. Meet in a public place and verify identity yourself — an “Approved” label means the post passed review, not that NAIJA DAILY guarantees the person.",
+jobs:"Jobs",jobsSub:"Real vacancies submitted by employers and approved by admin. No copied or invented jobs.",jobType:"Job type",category:"Category",
+jobScamTitle:"Job scam warning",jobScamSub:"A real employer will never ask you to pay for a job, training, uniform or “processing fee”. Report any job that asks for money.",
+postJobTitle:"Post a Job",jobTitle:"Job title *",employer:"Employer / company *",city:"City / area",description:"Description *",contactPublic:"Contact (phone/WhatsApp/email)",submitReview:"Submit for review",
+reviewNote:"Your post starts as Pending. It becomes public only after admin approval.",
+services:"Services & Artisans",servicesShort:"Services",servicesSub:"Artisans and professionals who registered themselves and passed admin review.",trade:"Trade / profession",offerServiceTitle:"Offer Your Service",yourNameBiz:"Your name / business name *",
+marketplace:"Marketplace",marketSub:"Items listed by real vendors and approved by admin. Prices are the seller's asking price — confirm before paying.",items:"Items",vendors:"Vendors",sort:"Sort",
+buySafeTitle:"Buy safely",buySafeSub:"Inspect before you pay. Prefer payment on delivery or meeting in a public place. NAIJA DAILY does not hold your money in this version.",
+sellTitle:"Sell an Item",itemTitle:"Item title *",condition:"Condition",vendorName:"Vendor / shop name *",
+budget:"My Budget",budgetPrivateTitle:"Private — stays on this device",budgetPrivateSub:"Your budget is stored only in this browser. It is never uploaded, shared or shown to admin. This is a simple tracker, not financial advice.",
+month:"Month",income:"Income",expenses:"Expenses",balance:"Balance",byCategory:"Spending by category",addEntry:"Add income / expense",type:"Type",amount:"Amount (₦) *",date:"Date",addEntryBtn:"Add entry",entries:"Entries",exportBudget:"Export my budget (JSON)",clearBudget:"Delete all my budget data",
+aiTitle:"AI Assistant",comingSoon:"Coming soon",aiWarnTitle:"Placeholder — not verified, not connected",
+aiWarnSub:"The AI assistant is not live yet. Nothing here is AI-generated advice, and no answer here is verified. For prices, always use PriceCheck and check the Verified label and date. The buttons below simply take you to the right part of the app.",
+aiQ1:"How do I compare market prices?",aiQ2:"How do I find a job?",aiQ3:"How do I find an artisan?",aiQ4:"How do I plan my budget?",aiQ5:"How do I sell an item?",aiPh:"Ask how to use NAIJA DAILY…",send:"Send",
+aiFoot:"When AI launches, answers will be labelled as AI-generated and checked against verified NAIJA DAILY data. Until then, treat this screen as a help guide only.",
+savedSub:"Products, jobs, services and items you saved on this device.",editProfile:"Edit profile",saveProfile:"Save profile",notifications:"Notifications",settings:"Settings & Language",admin:"Admin Dashboard",help:"Help, Privacy & Terms",mySubmissions:"My submissions",
+markRead:"Mark all read",notifSub:"Updates about your submissions and account on this device. Push notifications come with the live app.",
+language:"Language",preferredState:"Preferred state",alertPrefs:"Alert preferences (this device)",priceAlerts:"Price alerts for saved products",jobAlerts:"New job alerts",submissionAlerts:"Updates on my submissions",saveSettings:"Save settings",
+yourData:"Your data on this device",yourDataSub:"This prototype stores your profile, submissions, saved items and private budget in this browser only.",exportData:"Export my data (JSON)",deleteData:"Delete all my local data",helpTitle:"Help & Support",
+save:"Save",savedBtn:"Saved",report:"Report",contact:"Contact",apply:"Apply / Contact",cheapest:"🏆 Cheapest reported",per:"per",by:"by",priceReports:"price report(s)",
+emptyPrices:"No prices yet",emptyPricesSub:"We do not invent market prices. Be the first to submit a real price you saw today.",
+emptyJobs:"No jobs yet",emptyJobsSub:"No approved vacancies match your search. Employers can post the first real job — it appears here after admin approval.",
+emptyServices:"No services yet",emptyServicesSub:"No approved artisans match your search. Offer your service and it appears here after admin approval.",
+emptyListings:"No items yet",emptyListingsSub:"No approved listings match your search. Vendors can sell the first item — it appears here after admin approval.",
+emptyVendors:"No vendors yet",emptyVendorsSub:"Vendors appear here once their first listing is approved.",
+emptySaved:"Nothing saved yet",emptySavedSub:"Tap Save on any product, job, service or item and it will wait for you here.",
+emptyNotif:"No notifications",emptyNotifSub:"Updates about your submissions will appear here.",
+emptyBudget:"No entries this month",emptyBudgetSub:"Add your first income or expense above. It stays private on this device.",
+emptySubs:"No submissions yet",emptySubsSub:"Prices, jobs, services and items you submit will show here with their status.",
+pendingNote:"Pending admin review — not public yet.",negotiable:"Negotiable",fixedPrice:"Fixed price",yearsExp:"yrs experience",deadline:"Deadline",salaryNeg:"Salary negotiable"}
+};
+I18N.yo={home:"Ilé",prices:"Owó Ọjà",post:"Fi Sílẹ̀",saved:"Tí A Fipamọ́",profile:"Àkọọ́lẹ̀ Mi",search:"Ṣàwárí",searchPh:"Ṣàwárí ọjà, iṣẹ́, iṣẹ́ ọwọ́…",continue:"Tẹ̀síwájú",skip:"Fò ó",
+welcome:"Káàbọ̀ sí NAIJA DAILY",register:"Forúkọsílẹ̀",signin:"Wọlé",forgot:"Mo gbàgbé ọ̀rọ̀ àṣírí",fullName:"Orúkọ kíkún",emailPhone:"Ímeèlì tàbí fóònù",password:"Ọ̀rọ̀ àṣírí",state:"Ìpínlẹ̀",guest:"Tẹ̀síwájú bí àlejò",signOut:"Jáde",
+heroTitle:"Ojútùú ojoojúmọ́ fún Nàìjíríà",heroSub:"Owó ọjà, iṣẹ́, iṣẹ́ ọwọ́ tí a lè gbẹ́kẹ̀lé, ọjà títà àti ìṣúná — nínú app kan, pẹ̀lú àmì òtítọ́ lórí gbogbo rẹ̀.",comparePrices:"Fi owó wéra →",postSomething:"+ Fi ohun kan sílẹ̀",
+noFakeTitle:"Kò sí owó, iṣẹ́ tàbí ọjà èké",everyday:"Iṣẹ́ ojoojúmọ́",latestPrices:"Owó ọjà tuntun",seeAll:"Wo gbogbo rẹ̀",popularProducts:"Ọjà tí ó gbajúmọ̀",howVerify:"Bí ìjẹ́rìísí ṣe ń ṣiṣẹ́",
+stPending:"ó ń dúró de àyẹ̀wò admin",stCommunity:"olùlò ló fi sílẹ̀, a kò tíì ṣàyẹ̀wò rẹ̀",stVerified:"admin ti ṣàyẹ̀wò rẹ̀",stRejected:"admin ti yọ ọ́ kúrò — a kì í fi hàn ní gbangba",
+compare:"Fi Wéra",markets:"Ọjà",submitPrice:"Fi Owó Sílẹ̀",product:"Ọjà",unit:"Ìwọ̀n (ìwọ̀n kan náà nìkan)",status:"Ipò",compareBtn:"Fi wéra láàrin ọjà",browseProducts:"Wo àwọn ọjà",
+marketDir:"Àkójọ Ọjà",marketSearchPh:"Ṣàwárí ọjà tàbí ìlú…",marketMissing:"Ọjà rẹ kò sí níbẹ̀?",submitPriceTitle:"Fi Owó Ọjà Sílẹ̀",priceNaira:"Owó (₦)",quantity:"Iye",market:"Ọjà",otherMarket:"Ọjà mìíràn / ìlú (kò pọndandan)",note:"Àkíyèsí (kò pọndandan)",submitVerify:"Fi ránṣẹ́ fún ìjẹ́rìísí",
+postTitle:"Kí ni o fẹ́ fi sílẹ̀?",postJob:"Fi iṣẹ́ sílẹ̀",offerService:"Pèsè iṣẹ́ rẹ",sellItem:"Ta ohun kan",safetyTitle:"Dáàbò bo ara rẹ",
+jobs:"Iṣẹ́",jobType:"Irú iṣẹ́",category:"Ẹ̀ka",postJobTitle:"Fi Iṣẹ́ Sílẹ̀",jobTitle:"Orúkọ iṣẹ́ *",employer:"Agbàṣẹ́ / ilé-iṣẹ́ *",city:"Ìlú / agbègbè",description:"Àlàyé *",contactPublic:"Ìbáṣepọ̀ (fóònù/WhatsApp/ímeèlì)",submitReview:"Fi ránṣẹ́ fún àyẹ̀wò",
+services:"Iṣẹ́ & Oníṣẹ́ Ọwọ́",servicesShort:"Iṣẹ́ Ọwọ́",trade:"Iṣẹ́ ọwọ́ / iṣẹ́",offerServiceTitle:"Pèsè Iṣẹ́ Rẹ",yourNameBiz:"Orúkọ rẹ / orúkọ iṣẹ́ rẹ *",
+marketplace:"Ọjà Títà",items:"Àwọn Ohun",vendors:"Àwọn Olùtà",sort:"Ṣètò",sellTitle:"Ta Ohun Kan",itemTitle:"Orúkọ ohun náà *",condition:"Ipò rẹ̀",vendorName:"Orúkọ olùtà / ṣọ́ọ̀bù *",
+budget:"Ìṣúná Mi",budgetPrivateTitle:"Àṣírí — ó wà lórí ẹ̀rọ yìí nìkan",month:"Oṣù",income:"Owó tí ó wọlé",expenses:"Owó tí ó jáde",balance:"Ìyókù",byCategory:"Ìnáwó nípa ẹ̀ka",addEntry:"Fi owó wọlé / jáde kún",type:"Irú",amount:"Iye owó (₦) *",date:"Ọjọ́",addEntryBtn:"Fi kún",entries:"Àwọn ìkọsílẹ̀",exportBudget:"Gbé ìṣúná mi jáde (JSON)",clearBudget:"Pa gbogbo ìṣúná mi rẹ́",
+aiTitle:"Olùrànlọ́wọ́ AI",comingSoon:"Ó ń bọ̀ láìpẹ́",aiWarnTitle:"Àpẹẹrẹ nìkan — a kò tíì jẹ́rìí rẹ̀, kò tíì sopọ̀",send:"Fi Ránṣẹ́",aiPh:"Béèrè bí a ṣe ń lo NAIJA DAILY…",
+notifications:"Ìfitónilétí",settings:"Ètò & Èdè",admin:"Pánẹ́ẹ̀lì Admin",help:"Ìrànlọ́wọ́, Àṣírí & Òfin",mySubmissions:"Àwọn tí mo fi sílẹ̀",markRead:"Sàmì sí gbogbo bí a ti kà á",
+language:"Èdè",preferredState:"Ìpínlẹ̀ tí o fẹ́",saveSettings:"Fi ètò pamọ́",helpTitle:"Ìrànlọ́wọ́ & Àtìlẹ́yìn",editProfile:"Ṣàtúnṣe àkọọ́lẹ̀",saveProfile:"Fi àkọọ́lẹ̀ pamọ́",
+save:"Fipamọ́",savedBtn:"A ti fipamọ́",report:"Jábọ̀",contact:"Bá sọ̀rọ̀",apply:"Bá agbàṣẹ́ sọ̀rọ̀",cheapest:"🏆 Owó tí ó rẹlẹ̀ jùlọ",per:"fún",by:"láti ọwọ́",
+emptyPrices:"Kò sí owó síbẹ̀",emptyJobs:"Kò sí iṣẹ́ síbẹ̀",emptyServices:"Kò sí iṣẹ́ ọwọ́ síbẹ̀",emptyListings:"Kò sí ohun síbẹ̀",emptyVendors:"Kò sí olùtà síbẹ̀",emptySaved:"Kò sí ohun tí a fipamọ́ síbẹ̀",emptyNotif:"Kò sí ìfitónilétí",emptyBudget:"Kò sí ìkọsílẹ̀ ní oṣù yìí",emptySubs:"Kò sí ohun tí o fi sílẹ̀ síbẹ̀"};
+I18N.ig={home:"Ụlọ",prices:"Ọnụ Ahịa",post:"Zipu",saved:"Echekwara",profile:"Profaịlụ M",search:"Chọọ",searchPh:"Chọọ ngwaahịa, ahịa, ọrụ, ndị ọrụ aka…",continue:"Gaa n'ihu",skip:"Wụfee",
+welcome:"Nnọọ na NAIJA DAILY",register:"Debanye aha",signin:"Banye",forgot:"Echefuru m paswọọdụ",fullName:"Aha zuru ezu",emailPhone:"Email ma ọ bụ ekwentị",password:"Paswọọdụ",state:"Steeti",guest:"Gaa n'ihu dị ka ọbịa",signOut:"Pụọ",
+heroTitle:"Ngwọta kwa ụbọchị maka Naịjirịa",heroSub:"Ọnụ ahịa, ọrụ, ọrụ aka a pụrụ ịtụkwasị obi, ahịa ire ere na ịhazi ego — n'otu app, nwere akara eziokwu n'ihe niile.",comparePrices:"Tụnyere ọnụ ahịa →",postSomething:"+ Zipu ihe",
+noFakeTitle:"Enweghị ọnụ ahịa, ọrụ ma ọ bụ ngwaahịa ụgha",everyday:"Ọrụ kwa ụbọchị",latestPrices:"Ọnụ ahịa ọhụrụ",seeAll:"Hụ ha niile",popularProducts:"Ngwaahịa ndị ama ama",howVerify:"Otu nkwenye si arụ ọrụ",
+stPending:"na-eche nyocha admin",stCommunity:"onye ọrụ zipụrụ ya, enyochabeghị ya",stVerified:"admin enyochala ya",stRejected:"admin ewepụla ya — anaghị egosi ya n'ihu ọha",
+compare:"Tụnyere",markets:"Ahịa",submitPrice:"Zipu Ọnụ Ahịa",product:"Ngwaahịa",unit:"Nkeji (otu nkeji naanị)",status:"Ọnọdụ",compareBtn:"Tụnyere n'ahịa dị iche iche",browseProducts:"Lee ngwaahịa",
+marketDir:"Ndepụta Ahịa",marketSearchPh:"Chọọ ahịa ma ọ bụ obodo…",marketMissing:"Ahịa gị adịghị ebe a?",submitPriceTitle:"Zipu Ọnụ Ahịa Ahịa",priceNaira:"Ọnụ (₦)",quantity:"Ọnụọgụ",market:"Ahịa",otherMarket:"Ahịa ọzọ / obodo (ọ bụghị iwu)",note:"Ndetu (ọ bụghị iwu)",submitVerify:"Zipu maka nkwenye",
+postTitle:"Gịnị ka ị chọrọ izipu?",postJob:"Zipu ọrụ",offerService:"Nye ọrụ gị",sellItem:"Ree ihe",safetyTitle:"Nọrọ na nchekwa",
+jobs:"Ọrụ",jobType:"Ụdị ọrụ",category:"Ụdị",postJobTitle:"Zipu Ọrụ",jobTitle:"Aha ọrụ *",employer:"Onye were ọrụ / ụlọ ọrụ *",city:"Obodo / mpaghara",description:"Nkọwa *",contactPublic:"Kọntaktị (ekwentị/WhatsApp/email)",submitReview:"Zipu maka nyocha",
+services:"Ọrụ & Ndị Ọrụ Aka",servicesShort:"Ọrụ Aka",trade:"Ọrụ aka / ọrụ",offerServiceTitle:"Nye Ọrụ Gị",yourNameBiz:"Aha gị / aha azụmahịa gị *",
+marketplace:"Ahịa Ire Ere",items:"Ihe Ndị A",vendors:"Ndị Na-ere Ere",sort:"Hazie",sellTitle:"Ree Ihe",itemTitle:"Aha ihe ahụ *",condition:"Ọnọdụ ya",vendorName:"Aha onye na-ere / ụlọ ahịa *",
+budget:"Ego M",budgetPrivateTitle:"Nzuzo — ọ nọ na ngwaọrụ a naanị",month:"Ọnwa",income:"Ego batara",expenses:"Ego pụrụ",balance:"Ihe fọdụrụ",byCategory:"Mmefu site n'ụdị",addEntry:"Tinye ego batara / pụrụ",type:"Ụdị",amount:"Ọnụ ego (₦) *",date:"Ụbọchị",addEntryBtn:"Tinye",entries:"Ndepụta",exportBudget:"Bupụta ego m (JSON)",clearBudget:"Hichapụ ego m niile",
+aiTitle:"Onye Enyemaka AI",comingSoon:"Ọ na-abịa n'oge na-adịghị anya",aiWarnTitle:"Ọmụmaatụ naanị — akwadobeghị ya, ejikọtaghị ya",send:"Zipu",aiPh:"Jụọ otu esi eji NAIJA DAILY…",
+notifications:"Ọkwa",settings:"Ntọala & Asụsụ",admin:"Dashbọọdụ Admin",help:"Enyemaka, Nzuzo & Iwu",mySubmissions:"Ihe m zipụrụ",markRead:"Kanye akara na agụọla ha niile",
+language:"Asụsụ",preferredState:"Steeti ị họọrọ",saveSettings:"Chekwaa ntọala",helpTitle:"Enyemaka & Nkwado",editProfile:"Dezie profaịlụ",saveProfile:"Chekwaa profaịlụ",
+save:"Chekwaa",savedBtn:"Echekwara",report:"Kọọ",contact:"Kpọtụrụ",apply:"Kpọtụrụ onye were ọrụ",cheapest:"🏆 Ọnụ kachasị ala",per:"maka",by:"site n'aka",
+emptyPrices:"Enwebeghị ọnụ ahịa",emptyJobs:"Enwebeghị ọrụ",emptyServices:"Enwebeghị ọrụ aka",emptyListings:"Enwebeghị ihe",emptyVendors:"Enwebeghị ndị na-ere ere",emptySaved:"Enwebeghị ihe echekwara",emptyNotif:"Enweghị ọkwa",emptyBudget:"Enweghị ndepụta n'ọnwa a",emptySubs:"Izipubeghị ihe ọ bụla"};
+I18N.ha={home:"Gida",prices:"Farashin Kasuwa",post:"Aika",saved:"Ajiye",profile:"Bayani Na",search:"Bincika",searchPh:"Bincika kaya, kasuwa, aiki, masu sana'a…",continue:"Ci gaba",skip:"Tsallake",
+welcome:"Barka da zuwa NAIJA DAILY",register:"Yi rajista",signin:"Shiga",forgot:"Na manta kalmar sirri",fullName:"Cikakken suna",emailPhone:"Imel ko waya",password:"Kalmar sirri",state:"Jiha",guest:"Ci gaba a matsayin baƙo",signOut:"Fita",
+heroTitle:"Maganin yau da kullum ga Najeriya",heroSub:"Farashin kasuwa, ayyuka, sana'o'i amintattu, kasuwar sayarwa da tsara kasafin kuɗi — a app guda, tare da alamar gaskiya a kan komai.",comparePrices:"Kwatanta farashi →",postSomething:"+ Aika wani abu",
+noFakeTitle:"Babu farashi, aiki ko kaya na ƙarya",everyday:"Ayyukan yau da kullum",latestPrices:"Sabbin farashin kasuwa",seeAll:"Duba duka",popularProducts:"Shahararrun kaya",howVerify:"Yadda tabbatarwa ke aiki",
+stPending:"yana jiran duba admin",stCommunity:"mai amfani ya aika, ba a duba ba tukuna",stVerified:"admin ya duba",stRejected:"admin ya cire — ba a nuna a bainar jama'a",
+compare:"Kwatanta",markets:"Kasuwa",submitPrice:"Aika Farashi",product:"Kaya",unit:"Ma'auni (ma'auni ɗaya kawai)",status:"Matsayi",compareBtn:"Kwatanta a kasuwanni",browseProducts:"Duba kaya",
+marketDir:"Jerin Kasuwanni",marketSearchPh:"Bincika kasuwa ko gari…",marketMissing:"Kasuwarka ba ta nan?",submitPriceTitle:"Aika Farashin Kasuwa",priceNaira:"Farashi (₦)",quantity:"Yawa",market:"Kasuwa",otherMarket:"Wata kasuwa / gari (ba dole ba)",note:"Bayani (ba dole ba)",submitVerify:"Aika don tabbatarwa",
+postTitle:"Me kake son aikawa?",postJob:"Aika aiki",offerService:"Bayar da sana'arka",sellItem:"Sayar da kaya",safetyTitle:"Kasance lafiya",
+jobs:"Ayyuka",jobType:"Irin aiki",category:"Rukuni",postJobTitle:"Aika Aiki",jobTitle:"Sunan aiki *",employer:"Mai daukar aiki / kamfani *",city:"Gari / yanki",description:"Bayani *",contactPublic:"Lambar tuntuɓa (waya/WhatsApp/imel)",submitReview:"Aika don dubawa",
+services:"Sana'o'i & Masu Sana'a",servicesShort:"Sana'o'i",trade:"Sana'a / aiki",offerServiceTitle:"Bayar da Sana'arka",yourNameBiz:"Sunanka / sunan kasuwancinka *",
+marketplace:"Kasuwar Sayarwa",items:"Kaya",vendors:"Masu Sayarwa",sort:"Tsara",sellTitle:"Sayar da Kaya",itemTitle:"Sunan kayan *",condition:"Yanayinsa",vendorName:"Sunan mai sayarwa / shago *",
+budget:"Kasafin Kuɗi Na",budgetPrivateTitle:"Sirri — yana kan wannan na'ura kawai",month:"Wata",income:"Kuɗin shiga",expenses:"Kuɗin fita",balance:"Ragowa",byCategory:"Kashewa ta rukuni",addEntry:"Ƙara shiga / fita",type:"Iri",amount:"Adadi (₦) *",date:"Kwanan wata",addEntryBtn:"Ƙara",entries:"Jerin",exportBudget:"Fitar da kasafin kuɗi na (JSON)",clearBudget:"Share duk kasafin kuɗi na",
+aiTitle:"Mataimakin AI",comingSoon:"Yana zuwa nan ba da daɗewa ba",aiWarnTitle:"Misali kawai — ba a tabbatar ba, ba a haɗa ba",send:"Aika",aiPh:"Tambaya yadda ake amfani da NAIJA DAILY…",
+notifications:"Sanarwa",settings:"Saituna & Harshe",admin:"Dashboard na Admin",help:"Taimako, Sirri & Sharuɗɗa",mySubmissions:"Abubuwan da na aika",markRead:"Alama duka a matsayin an karanta",
+language:"Harshe",preferredState:"Jihar da ka fi so",saveSettings:"Ajiye saituna",helpTitle:"Taimako & Tallafi",editProfile:"Gyara bayani",saveProfile:"Ajiye bayani",
+save:"Ajiye",savedBtn:"An ajiye",report:"Rahoto",contact:"Tuntuɓa",apply:"Tuntuɓi mai daukar aiki",cheapest:"🏆 Farashi mafi arha",per:"ga",by:"daga",
+emptyPrices:"Babu farashi tukuna",emptyJobs:"Babu aiki tukuna",emptyServices:"Babu sana'a tukuna",emptyListings:"Babu kaya tukuna",emptyVendors:"Babu masu sayarwa tukuna",emptySaved:"Babu abin da aka ajiye tukuna",emptyNotif:"Babu sanarwa",emptyBudget:"Babu jerin a wannan watan",emptySubs:"Ba ka aika komai ba tukuna"};
+
+/* ---------- state (all user data, starts empty) ---------- */
+function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v===null||v===undefined?fallback:v}catch(e){return fallback}}
+let reports=load("nd_reports",[]),          /* price reports */
+    jobs=load("nd_jobs",[]),
+    services=load("nd_services",[]),
+    listings=load("nd_listings",[]),
+    budget=load("nd_budget",[]),            /* private, device-only */
+    notifs=load("nd_notifs",[]),
+    savedProducts=load("nd_saved",[]),
+    savedItems=load("nd_saved_items",[]),   /* {kind,id,title,sub} */
+    user=load("nd_user",null),
+    settings=Object.assign({lang:"en",state:"Lagos",priceAlerts:true,jobAlerts:false,subAlerts:true},load("nd_settings",{}));
+let lang=settings.lang||"en", authMode="register", adminKind="prices", currentScreen="home";
+
+const $=id=>document.getElementById(id);
+const fmt=n=>"₦"+Number(n||0).toLocaleString("en-NG");
+const esc=s=>String(s===null||s===undefined?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+const uid=()=>Date.now()*1000+Math.floor(Math.random()*1000);
+const when=iso=>{try{return new Date(iso).toLocaleString("en-NG",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return ""}};
+function persist(){localStorage.setItem("nd_reports",JSON.stringify(reports));localStorage.setItem("nd_jobs",JSON.stringify(jobs));
+  localStorage.setItem("nd_services",JSON.stringify(services));localStorage.setItem("nd_listings",JSON.stringify(listings));
+  localStorage.setItem("nd_budget",JSON.stringify(budget));localStorage.setItem("nd_notifs",JSON.stringify(notifs));
+  localStorage.setItem("nd_saved",JSON.stringify(savedProducts));localStorage.setItem("nd_saved_items",JSON.stringify(savedItems));
+  localStorage.setItem("nd_settings",JSON.stringify(settings));}
+let toastTimer=null;
+function toast(m){const el=$("toast");el.textContent=m;el.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",2800)}
+function notify(title,body){if(settings.subAlerts===false)return;notifs.unshift({id:uid(),title,body,at:new Date().toISOString(),read:false});persist();renderNotifDot()}
+function statusPill(s){const label={pending:"Pending",community_reported:"Community reported",verified:"Verified",approved:"Approved",rejected:"Rejected"}[s]||s;
+  return '<span class="pill '+esc(s)+'">'+esc(label)+"</span>"}
+function emptyState(icon,titleKey,subKey,btnLabel,btnGo){return '<div class="card empty"><div class="big" aria-hidden="true">'+icon+"</div><h3>"+esc(t(titleKey))+'</h3><p class="muted">'+esc(t(subKey))+"</p>"+
+  (btnLabel?'<button class="btn" onclick="go(\''+btnGo+'\')">'+esc(btnLabel)+"</button>":"")+"</div>"}
+function contactBtn(contact,label){if(!contact)return "";
+  const c=String(contact).trim(),digits=c.replace(/[^0-9+]/g,"");
+  if(c.includes("@"))return '<a class="btn small" href="mailto:'+esc(c)+'">'+esc(label||t("contact"))+"</a>";
+  if(digits.replace(/\D/g,"").length>=7)return '<a class="btn small" href="tel:'+esc(digits)+'">📞 '+esc(label||t("contact"))+"</a> "+
+    '<a class="btn small light" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits.replace(/\D/g,"").replace(/^0/,"234"))+'">WhatsApp</a>';
+  return '<span class="pill">'+esc(c)+"</span>"}
+function isSaved(kind,id){return savedItems.some(s=>s.kind===kind&&String(s.id)===String(id))}
+function toggleSavedItem(kind,id,title,sub){if(isSaved(kind,id)){savedItems=savedItems.filter(s=>!(s.kind===kind&&String(s.id)===String(id)));toast("Removed from Saved")}
+  else{savedItems.unshift({kind,id,title,sub,at:new Date().toISOString()});toast("Saved 🔖")}persist();renderAll()}
+function saveBtn(kind,item,title,sub){return '<button class="chip" onclick="toggleSavedItem(\''+kind+"',"+item.id+",'"+esc(String(title).replace(/'/g,""))+"','"+esc(String(sub).replace(/'/g,""))+"')\">🔖 "+(isSaved(kind,item.id)?t("savedBtn"):t("save"))+"</button>"}
+function reportItem(kind,id){const coll={prices:reports,jobs:jobs,services:services,listings:listings}[kind];const it=(coll||[]).find(x=>String(x.id)===String(id));
+  if(it){it.reported=(it.reported||0)+1;persist();toast("Reported. Admin will investigate. ⚠️");renderAll()}}
+
+/* ---------- navigation & language ---------- */
+function go(s){const el=$("screen-"+s);if(!el)return;currentScreen=s;
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));el.classList.add("active");
+  const navMap={pricecheck:"pricecheck",markets:"pricecheck",submit:"post","job-post":"post","service-post":"post","listing-post":"post",jobs:"home",services:"home",marketplace:"home",budget:"profile",ai:"home",notifications:"profile",settings:"profile",admin:"profile",help:"profile",auth:"profile",onboarding:"home"};
+  const nav=navMap[s]||s;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===nav));
+  window.scrollTo(0,0);renderAll()}
+function applyI18n(){document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  $("langSel").value=lang;$("setLang").value=lang}
+function setLang(l){lang=I18N[l]?l:"en";settings.lang=lang;persist();applyI18n();renderAll();toast(lang==="en"?"Language: English":lang==="yo"?"Èdè: Yorùbá":lang==="ig"?"Asụsụ: Igbo":"Harshe: Hausa")}
+
+/* ---------- onboarding & auth ---------- */
+const OBS=[["🛒","Know market prices before you go","Compare community-reported and verified prices across Nigerian markets. No fake prices — every price shows its date and status."],
+["💼","Jobs, services & marketplace","Real posts from real people, reviewed by admin before they go public. Nothing invented, nothing copied."],
+["👛","Budget privately","Track income and expenses on your device only. Your budget is never uploaded or shared."],
+["🤝","Help your community","Submit prices you saw today and offer your skills. Admin verification keeps NAIJA DAILY trustworthy."]];
+let ob=0;
+function nextOnboard(){ob++;if(ob>=OBS.length){go(user?"home":"auth");return}
+  $("obIcon").textContent=OBS[ob][0];$("obTitle").textContent=OBS[ob][1];$("obText").textContent=OBS[ob][2];$("obBar").style.width=((ob+1)/OBS.length*100)+"%"}
+function finishOnboard(){localStorage.setItem("nd_seen","1");go("home")}
+function authTab(mode){authMode=mode;
+  $("tabRegister").classList.toggle("on",mode==="register");$("tabSignin").classList.toggle("on",mode==="signin");$("tabForgot").classList.toggle("on",mode==="forgot");
+  $("authForm").style.display=mode==="forgot"?"none":"block";$("forgotBox").style.display=mode==="forgot"?"block":"none";
+  $("authNameWrap").style.display=mode==="register"?"block":"none";$("authStateWrap").style.display=mode==="register"?"block":"none";
+  $("authSubmit").textContent=mode==="register"?"Create account":"Sign in"}
+function doAuth(){const id=$("authId").value.trim(),pass=$("authPass").value;
+  if(!id||pass.length<4)return toast("Enter email/phone and a password of 4+ characters");
+  if(authMode==="register"){const name=$("authName").value.trim();if(!name)return toast("Enter your full name");
+    user={name,id,state:$("authState").value,at:new Date().toISOString()};}
+  else{ if(user&&user.id.toLowerCase()!==id.toLowerCase())return toast("No local account for that email/phone — register first");
+    if(!user)user={name:id.split("@")[0],id,state:settings.state,at:new Date().toISOString()};}
+  /* password is intentionally never stored in this prototype */
+  localStorage.setItem("nd_user",JSON.stringify(user));localStorage.setItem("nd_seen","1");
+  notify("Welcome to NAIJA DAILY 🎉","Your account is ready on this device.");initProfile();go("home");toast("Welcome, "+user.name+" 🎉")}
+function doForgot(){const id=$("forgotId").value.trim();if(!id)return toast("Enter your email or phone");
+  toast("If that account exists, a secure recovery link/code will be sent in the live version.")}
+function signOut(){user=null;localStorage.removeItem("nd_user");initProfile();go("home");toast("Signed out")}
+function saveProfile(){if(!user)return;const name=$("profEditName").value.trim();if(!name)return toast("Enter your name");
+  user.name=name;user.state=$("profEditState").value;localStorage.setItem("nd_user",JSON.stringify(user));initProfile();toast("Profile saved ✅")}
+function initProfile(){$("profName").textContent=user?user.name:"Guest";
+  $("profMeta").textContent=user?(user.id+" • "+user.state):"Sign in to post and save across the app";
+  $("authChip").textContent=user?("👤 "+user.name.split(" ")[0]):t("signin");
+  $("profAuthBtn").style.display=user?"none":"block";$("signOutBtn").style.display=user?"block":"none";
+  $("editProfileCard").style.display=user?"block":"none";
+  if(user){$("profEditName").value=user.name;$("profEditState").value=user.state}}
+
+/* ---------- home ---------- */
+function priceCard(r,cheapest){return '<div class="card'+(cheapest?" cheapest":"")+'"><div class="row"><div><b>'+esc(r.product)+"</b> "+
+  (cheapest?'<span class="pill goldpill">'+t("cheapest")+"</span>":"")+"<br><small>"+esc(r.market)+" • "+esc(r.state)+"</small></div>"+
+  '<div class="price">'+fmt(r.price)+'</div></div><p class="muted">'+t("per")+" "+esc(r.qty)+" "+esc(r.unit)+" • "+when(r.at)+" • "+t("by")+" "+esc(r.by||"Community")+"<br>"+
+  statusPill(r.status)+(r.note?" "+esc(r.note):"")+(r.reported?' <span class="pill rejected">⚠️ '+r.reported+" report(s)</span>":"")+"</p>"+
+  '<button class="chip" onclick="toggleSaveProduct(\''+esc(r.product)+'\')">🔖 '+(savedProducts.includes(r.product)?t("savedBtn"):t("save"))+" "+esc(r.product)+"</button> "+
+  '<button class="chip" onclick="reportItem(\'prices\','+r.id+')">⚠️ '+t("report")+"</button></div>"}
+function toggleSaveProduct(p){savedProducts=savedProducts.includes(p)?savedProducts.filter(x=>x!==p):savedProducts.concat(p);
+  persist();toast(savedProducts.includes(p)?p+" saved 🔖":p+" removed");renderAll()}
+function renderHome(){
+  $("moduleTiles").innerHTML=MODULES.map(m=>'<button class="tile" onclick="go(\''+m[0]+'\')"><span aria-hidden="true">'+m[1]+"</span>"+esc(t(m[2]))+"</button>").join("");
+  const stats=[[reports.filter(r=>r.status!=="rejected").length,"Price reports"],[jobs.filter(j=>j.status==="approved"||j.status==="verified").length,t("jobs")],
+    [services.filter(s=>s.status==="approved"||s.status==="verified").length,t("servicesShort")],[listings.filter(l=>l.status==="approved"||l.status==="verified").length,t("items")],
+    [MARKETS.length,t("markets")],[STATES.length,"States + FCT"]];
+  $("homeStats").innerHTML=stats.map(s=>'<div class="card stat"><div class="num">'+s[0]+"</div><small>"+esc(s[1])+"</small></div>").join("");
+  const latest=reports.filter(r=>r.status!=="rejected").slice(0,3);
+  $("latest").innerHTML=latest.length?latest.map(r=>priceCard(r,false)).join(""):
+    emptyState("🧺","emptyPrices","emptyPricesSub",t("submitPrice"),"submit");
+  $("recChips").innerHTML=PRODUCTS.slice(0,10).map(p=>'<button class="chip" onclick="pickProduct(\''+p[0]+'\')">'+p[1]+" "+p[0]+"</button>").join("");
+}
+
+/* ---------- PriceCheck ---------- */
+function pickProduct(p){$("cmpProduct").value=p;go("pricecheck");renderCompare()}
+function renderCompare(){const p=$("cmpProduct").value,u=$("cmpUnit").value,st=$("cmpState").value,stat=$("cmpStatus").value;
+  const list=reports.filter(r=>r.product===p&&r.unit===u&&r.status!=="rejected"&&(!st||r.state===st)&&(!stat||r.status===stat))
+    .sort((a,b)=>(a.price/Math.max(a.qty,0.01))-(b.price/Math.max(b.qty,0.01)));
+  $("compareOut").innerHTML=list.length?("<h3>"+esc(p)+" "+t("per")+" "+esc(u)+" — "+list.length+" report(s)</h3>"+list.map((r,i)=>priceCard(r,i===0)).join("")):
+    emptyState("🧺","emptyPrices","emptyPricesSub",t("submitPrice")+" — "+p,"submit");
+  $("productGrid").innerHTML=PRODUCTS.map(pr=>'<button class="tile" onclick="pickProduct(\''+pr[0]+'\')"><span aria-hidden="true">'+pr[1]+"</span><b>"+pr[0]+"</b><small>"+
+    reports.filter(r=>r.product===pr[0]&&r.status!=="rejected").length+" "+t("priceReports")+"</small></button>").join("")}
+function renderMarkets(){const q=($("marketSearch").value||"").toLowerCase();
+  const list=MARKETS.filter(m=>m.join(" ").toLowerCase().includes(q));
+  $("marketList").innerHTML=list.length?list.map(m=>{const n=reports.filter(r=>r.market.indexOf(m[0])===0&&r.status!=="rejected").length;
+    return '<div class="card listitem"><div class="avatar" aria-hidden="true">🏪</div><div style="flex:1"><b>'+esc(m[0])+"</b><br><small>"+esc(m[1])+", "+esc(m[2])+(m[2]==="FCT"?"":" State")+"</small><br><span class=\"pill\">"+n+" "+t("priceReports")+'</span></div>'+
+    '<button class="chip" onclick="selectMarket(\''+esc(m[0])+"','"+esc(m[1])+"','"+esc(m[2])+'\')">Use</button></div>'}).join(""):
+    '<div class="card empty"><div class="big">🔎</div><h3>No market found</h3><p class="muted">Try another name, or submit a price with “Other market”.</p></div>'}
+function selectMarket(n,c,s){$("locLabel").textContent=s+" • "+n;$("subState").value=s;settings.state=s;persist();toast(n+" selected 📍");go("home")}
+function submitPrice(){const price=Number($("subPrice").value);
+  if(!price||price<1)return toast("Enter the price you saw (₦)");
+  let market=$("subMarket").value;
+  if(market==="Other market"){market=$("subOther").value.trim();if(!market)return toast("Type the other market name and city")}
+  const r={id:uid(),product:$("subProduct").value,price,qty:Number($("subQty").value)||1,unit:$("subUnit").value,
+    state:$("subState").value,market,note:$("subNote").value.trim(),by:user?user.name:"Guest",status:"pending",at:new Date().toISOString(),reported:0};
+  reports.unshift(r);persist();notify("Price submitted 🥘",r.product+" at "+r.market+" is Pending admin verification.");
+  toast("Submitted ✅ Pending admin verification");$("cmpProduct").value=r.product;$("cmpUnit").value=r.unit;go("pricecheck");renderCompare()}
+
+/* ---------- Jobs ---------- */
+const isPublic=x=>x.status==="approved"||x.status==="verified";
+function jobCard(j){const sal=(j.salMin||j.salMax)?fmt(j.salMin||j.salMax)+(j.salMax&&j.salMin&&j.salMax!==j.salMin?" – "+fmt(j.salMax):"")+" /month":t("salaryNeg");
+  return '<div class="card"><div class="row"><div><b>'+esc(j.title)+'</b><br><small>'+esc(j.company)+" • "+esc(j.city?j.city+", ":"")+esc(j.state)+"</small></div>"+
+  '<div class="price" style="font-size:17px">'+esc(sal)+'</div></div><p><span class="pill">'+esc(j.type)+'</span><span class="pill">'+esc(j.cat)+"</span>"+statusPill(j.status)+
+  (j.reported?' <span class="pill rejected">⚠️ '+j.reported+" report(s)</span>":"")+'</p><p class="muted">'+esc(j.desc)+"</p>"+
+  '<p class="muted small">Posted '+when(j.at)+(j.deadline?" • "+t("deadline")+": "+esc(j.deadline):"")+"</p>"+
+  contactBtn(j.contact,t("apply"))+" "+saveBtn("jobs",j,j.title,j.company+" • "+j.state)+
+  ' <button class="chip" onclick="reportItem(\'jobs\','+j.id+')">⚠️ '+t("report")+"</button></div>"}
+function renderJobs(){const q=($("jobSearch").value||"").toLowerCase(),st=$("jobState").value,ty=$("jobType").value,cat=$("jobCat").value;
+  const list=jobs.filter(isPublic).filter(j=>(!st||j.state===st)&&(!ty||j.type===ty)&&(!cat||j.cat===cat)&&
+    (!q||(j.title+" "+j.company+" "+j.desc+" "+j.city).toLowerCase().includes(q)));
+  $("jobList").innerHTML=list.length?list.map(jobCard).join(""):emptyState("💼","emptyJobs","emptyJobsSub",t("postJob"),"job-post")}
+function submitJob(){const title=$("jpTitle").value.trim(),company=$("jpCompany").value.trim(),desc=$("jpDesc").value.trim();
+  if(!title||!company||!desc)return toast("Fill job title, employer and description");
+  const j={id:uid(),title,company,desc,type:$("jpType").value,cat:$("jpCat").value,state:$("jpState").value,city:$("jpCity").value.trim(),
+    salMin:Number($("jpSalMin").value)||0,salMax:Number($("jpSalMax").value)||0,contact:$("jpContact").value.trim(),
+    deadline:$("jpDeadline").value,by:user?user.name:"Guest",status:"pending",at:new Date().toISOString(),reported:0};
+  jobs.unshift(j);persist();notify("Job submitted 💼","“"+title+"” is Pending admin review and not public yet.");
+  toast("Submitted ✅ Pending admin review");go("profile")}
+
+/* ---------- Services / artisans ---------- */
+function serviceCard(s){return '<div class="card listitem"><div class="avatar" aria-hidden="true">🛠️</div><div style="flex:1">'+
+  "<b>"+esc(s.name)+'</b><br><small>'+esc(s.trade)+" • "+esc(s.city?s.city+", ":"")+esc(s.state)+
+  (s.years?" • "+esc(s.years)+" "+t("yearsExp"):"")+"</small><p>"+statusPill(s.status)+
+  (s.reported?' <span class="pill rejected">⚠️ '+s.reported+" report(s)</span>":"")+'</p><p class="muted">'+esc(s.desc)+"</p>"+
+  contactBtn(s.contact,t("contact"))+" "+saveBtn("services",s,s.name,s.trade+" • "+s.state)+
+  ' <button class="chip" onclick="reportItem(\'services\','+s.id+')">⚠️ '+t("report")+"</button></div></div>"}
+function renderServices(){const q=($("svcSearch").value||"").toLowerCase(),tr=$("svcTrade").value,st=$("svcState").value,ver=$("svcVerified").value;
+  $("tradeChips").innerHTML=TRADES.slice(0,8).map(x=>'<button class="chip'+(tr===x?" on":"")+'" onclick="pickTrade(\''+esc(x)+'\')">'+esc(x)+"</button>").join("");
+  const list=services.filter(isPublic).filter(s=>(!tr||s.trade===tr)&&(!st||s.state===st)&&(!ver||s.status==="verified")&&
+    (!q||(s.name+" "+s.trade+" "+s.desc+" "+s.city).toLowerCase().includes(q)));
+  $("serviceList").innerHTML=list.length?list.map(serviceCard).join(""):emptyState("🛠️","emptyServices","emptyServicesSub",t("offerService"),"service-post")}
+function pickTrade(x){$("svcTrade").value=($("svcTrade").value===x?"":x);renderServices()}
+function submitService(){const name=$("spName").value.trim(),desc=$("spDesc").value.trim();
+  if(!name||!desc)return toast("Fill your name/business and description");
+  const s={id:uid(),name,desc,trade:$("spTrade").value,years:Number($("spYears").value)||0,state:$("spState").value,
+    city:$("spCity").value.trim(),contact:$("spContact").value.trim(),by:user?user.name:"Guest",status:"pending",at:new Date().toISOString(),reported:0};
+  services.unshift(s);persist();notify("Service submitted 🛠️","“"+name+"” is Pending admin review and not public yet.");
+  toast("Submitted ✅ Pending admin review");go("profile")}
+
+/* ---------- Marketplace / vendors ---------- */
+function listingCard(l){return '<div class="card"><div class="row"><div><b>'+esc(l.title)+'</b><br><small>'+esc(l.vendor)+" • "+esc(l.city?l.city+", ":"")+esc(l.state)+"</small></div>"+
+  '<div class="price">'+fmt(l.price)+'</div></div><p><span class="pill">'+esc(l.cat)+'</span><span class="pill">'+esc(l.condition)+'</span><span class="pill goldpill">'+
+  (l.negotiable?t("negotiable"):t("fixedPrice"))+"</span>"+statusPill(l.status)+
+  (l.reported?' <span class="pill rejected">⚠️ '+l.reported+" report(s)</span>":"")+'</p><p class="muted">'+esc(l.desc)+"</p>"+
+  '<p class="muted small">Listed '+when(l.at)+"</p>"+contactBtn(l.contact,t("contact"))+" "+saveBtn("listings",l,l.title,l.vendor+" • "+fmt(l.price))+
+  ' <button class="chip" onclick="reportItem(\'listings\','+l.id+')">⚠️ '+t("report")+"</button></div>"}
+function renderListings(){const q=($("mktSearch").value||"").toLowerCase(),cat=$("mktCat").value,st=$("mktState").value,sort=$("mktSort").value;
+  let list=listings.filter(isPublic).filter(l=>(!cat||l.cat===cat)&&(!st||l.state===st)&&
+    (!q||(l.title+" "+l.vendor+" "+l.desc+" "+l.city).toLowerCase().includes(q)));
+  if(sort==="low")list=list.slice().sort((a,b)=>a.price-b.price);
+  if(sort==="high")list=list.slice().sort((a,b)=>b.price-a.price);
+  $("listingList").innerHTML=list.length?list.map(listingCard).join(""):emptyState("🏪","emptyListings","emptyListingsSub",t("sellItem"),"listing-post");
+  const vendors={};listings.filter(isPublic).forEach(l=>{const k=l.vendor.toLowerCase();
+    if(!vendors[k])vendors[k]={name:l.vendor,state:l.state,city:l.city,count:0,verified:l.status==="verified"};
+    vendors[k].count++;if(l.status==="verified")vendors[k].verified=true});
+  const vlist=Object.keys(vendors).map(k=>vendors[k]);
+  $("vendorList").innerHTML=vlist.length?vlist.map(v=>'<div class="card listitem"><div class="avatar" aria-hidden="true">🏪</div><div style="flex:1"><b>'+esc(v.name)+
+    "</b><br><small>"+esc(v.city?v.city+", ":"")+esc(v.state)+'</small><p><span class="pill">'+v.count+" item(s)</span>"+
+    (v.verified?statusPill("verified"):statusPill("approved"))+'</p></div><button class="chip" onclick="vendorItems(\''+esc(v.name.replace(/'/g,""))+'\')">'+t("items")+"</button></div>").join(""):
+    emptyState("🏪","emptyVendors","emptyVendorsSub",t("sellItem"),"listing-post")}
+function vendorItems(name){mktTab("items");$("mktSearch").value=name;renderListings()}
+function mktTab(which){$("mktItems").style.display=which==="items"?"block":"none";$("mktVendors").style.display=which==="vendors"?"block":"none";
+  $("mktTabItems").classList.toggle("on",which==="items");$("mktTabVendors").classList.toggle("on",which==="vendors");renderListings()}
+function submitListing(){const title=$("lpTitle").value.trim(),vendor=$("lpVendor").value.trim(),desc=$("lpDesc").value.trim(),price=Number($("lpPrice").value);
+  if(!title||!vendor||!desc||!price)return toast("Fill item title, price, vendor name and description");
+  const l={id:uid(),title,vendor,desc,price,cat:$("lpCat").value,condition:$("lpCondition").value,negotiable:$("lpNegotiable").value==="yes",
+    state:$("lpState").value,city:$("lpCity").value.trim(),contact:$("lpContact").value.trim(),by:user?user.name:"Guest",
+    status:"pending",at:new Date().toISOString(),reported:0};
+  listings.unshift(l);persist();notify("Listing submitted 🏪","“"+title+"” is Pending admin review and not public yet.");
+  toast("Submitted ✅ Pending admin review");go("profile")}
+
+/* ---------- Budget (private, device-only) ---------- */
+function renderBudget(){const month=$("budMonth").value||new Date().toISOString().slice(0,7);$("budMonth").value=month;
+  const rows=budget.filter(b=>String(b.date).slice(0,7)===month).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const inc=rows.filter(b=>b.type==="income").reduce((s,b)=>s+b.amount,0);
+  const exp=rows.filter(b=>b.type==="expense").reduce((s,b)=>s+b.amount,0);
+  $("budIncome").textContent=fmt(inc);$("budExpense").textContent=fmt(exp);
+  $("budBalance").textContent=(inc-exp<0?"−":"")+fmt(Math.abs(inc-exp));
+  $("budBalance").style.color=inc-exp<0?"#8b1e1e":"";
+  $("budHint").textContent=rows.length?(exp>inc?"⚠️ Spending is above income this month by "+fmt(exp-inc)+".":
+    inc?"You have kept "+Math.round((inc-exp)/inc*100)+"% of this month's income so far.":""):"";
+  const cats={};rows.filter(b=>b.type==="expense").forEach(b=>cats[b.cat]=(cats[b.cat]||0)+b.amount);
+  const catRows=Object.keys(cats).sort((a,b)=>cats[b]-cats[a]);
+  $("budCats").innerHTML=catRows.length?catRows.map(c=>'<div class="kv"><span>'+esc(c)+"</span><b>"+fmt(cats[c])+'</b></div><div class="bar"><i style="width:'+
+    (exp?Math.max(3,Math.round(cats[c]/exp*100)):0)+'%"></i></div>').join(""):'<p class="muted">No expenses recorded this month.</p>';
+  $("budList").innerHTML=rows.length?rows.map(b=>'<div class="card listitem"><div class="avatar" aria-hidden="true">'+(b.type==="income"?"💵":"🧾")+
+    '</div><div style="flex:1"><b>'+esc(b.cat)+"</b>"+(b.note?" — "+esc(b.note):"")+'<br><small class="muted">'+esc(b.date)+'</small></div>'+
+    '<div class="price" style="font-size:17px;color:'+(b.type==="income"?"var(--green)":"#8b1e1e")+'">'+(b.type==="income"?"+":"−")+fmt(b.amount)+"</div>"+
+    '<button class="chip" onclick="deleteBudget('+b.id+')" aria-label="Delete entry">🗑️</button></div>').join(""):
+    emptyState("👛","emptyBudget","emptyBudgetSub","","")}
+function addBudget(){const amount=Number($("budAmount").value);
+  if(!amount||amount<1)return toast("Enter an amount (₦)");
+  const date=$("budDate").value||new Date().toISOString().slice(0,10);
+  budget.unshift({id:uid(),type:$("budType").value,cat:$("budCat").value,amount,date,note:$("budNote").value.trim()});
+  persist();$("budAmount").value="";$("budNote").value="";$("budMonth").value=date.slice(0,7);
+  toast("Entry added 👛 (private, on this device)");renderBudget()}
+function deleteBudget(id){budget=budget.filter(b=>b.id!==id);persist();renderBudget()}
+function download(name,obj){const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportBudget(){download("naija-daily-budget.json",{exportedAt:new Date().toISOString(),budget});toast("Budget exported")}
+function clearBudget(){if(!confirm("Delete ALL your budget entries on this device? This cannot be undone."))return;
+  budget=[];persist();renderBudget();toast("Budget data deleted")}
+
+/* ---------- AI assistant placeholder (not connected, not verified) ---------- */
+const AI_GUIDE={prices:["To compare market prices, open PriceCheck, choose the product and the same unit (for example bag vs bag), then tap Compare. Gold highlights the cheapest reported price. Always check the Verified label and date.","pricecheck"],
+jobs:["To find a job, open Jobs and filter by state, type or category. Only admin-approved vacancies are shown. Never pay any fee to get a job.","jobs"],
+artisan:["To find an artisan, open Services, pick a trade and your state, then contact the artisan directly. Agree the price before work starts.","services"],
+budget:["To plan your budget, open My Budget, add your income and expenses for the month, and watch the balance and category bars. It stays private on your device.","budget"],
+sell:["To sell an item, tap Post, choose Sell an item, fill in the real price and details, and submit. It becomes public after admin approval.","listing-post"]};
+function aiBubble(text,me,goScreen){const d=document.createElement("div");d.className="msg"+(me?" me":"");
+  d.innerHTML=(me?"":'<span class="tag">PLACEHOLDER GUIDE — NOT AI, NOT VERIFIED</span>')+esc(text)+
+    (goScreen?' <p><button class="btn small" onclick="go(\''+goScreen+'\')">Open →</button></p>':"");
+  $("aiChat").appendChild(d);d.scrollIntoView({block:"nearest"})}
+function aiAsk(key){aiBubble(t({prices:"aiQ1",jobs:"aiQ2",artisan:"aiQ3",budget:"aiQ4",sell:"aiQ5"}[key]),true);
+  const g=AI_GUIDE[key];aiBubble(g[0],false,g[1])}
+function aiSend(){const q=$("aiInput").value.trim();if(!q)return;$("aiInput").value="";aiBubble(q,true);
+  const s=q.toLowerCase();let key=null;
+  if(/price|market|rice|food|buy/.test(s))key="prices";else if(/job|work|employ/.test(s))key="jobs";
+  else if(/artisan|plumber|electrician|tailor|repair|service/.test(s))key="artisan";
+  else if(/budget|save|money|spend/.test(s))key="budget";else if(/sell|vendor|shop/.test(s))key="sell";
+  if(key)aiBubble(AI_GUIDE[key][0],false,AI_GUIDE[key][1]);
+  else aiBubble("The AI assistant is not connected yet, so I cannot answer that. This placeholder can only guide you to PriceCheck, Jobs, Services, Marketplace and Budget using the buttons above. Nothing here is verified advice.",false,"home")}
+
+/* ---------- Saved / notifications / settings ---------- */
+function renderSaved(){const parts=[];
+  if(savedProducts.length)parts.push("<h3>"+t("popularProducts")+"</h3>"+savedProducts.map(p=>{
+    const rs=reports.filter(r=>r.product===p&&r.status!=="rejected");
+    return '<div class="card listitem"><div class="avatar" aria-hidden="true">🥘</div><div style="flex:1"><b>'+esc(p)+'</b><br><small class="muted">'+
+      rs.length+" "+t("priceReports")+'</small></div><button class="chip" onclick="pickProduct(\''+esc(p)+'\')">'+t("compare")+
+      '</button><button class="chip" onclick="toggleSaveProduct(\''+esc(p)+'\')">🗑️</button></div>'}).join(""));
+  if(savedItems.length)parts.push("<h3>"+t("saved")+"</h3>"+savedItems.map(s=>{
+    const icon={jobs:"💼",services:"🛠️",listings:"🏪"}[s.kind]||"🔖";
+    const screen={jobs:"jobs",services:"services",listings:"marketplace"}[s.kind]||"home";
+    return '<div class="card listitem"><div class="avatar" aria-hidden="true">'+icon+'</div><div style="flex:1"><b>'+esc(s.title)+
+      '</b><br><small class="muted">'+esc(s.sub)+'</small></div><button class="chip" onclick="go(\''+screen+'\')">Open</button>'+
+      '<button class="chip" onclick="toggleSavedItem(\''+s.kind+"',"+s.id+",'','')\">🗑️</button></div>"}).join(""));
+  $("savedList").innerHTML=parts.length?parts.join(""):emptyState("🔖","emptySaved","emptySavedSub",t("comparePrices"),"pricecheck")}
+function renderNotifDot(){$("notifDot").classList.toggle("on",notifs.some(n=>!n.read))}
+function renderNotifs(){$("notifList").innerHTML=notifs.length?notifs.map(n=>'<div class="card"'+(n.read?' style="opacity:.65"':"")+
+  "><b>"+esc(n.title)+'</b><p class="muted">'+esc(n.body)+'</p><small class="muted">'+when(n.at)+"</small></div>").join(""):
+  emptyState("🔔","emptyNotif","emptyNotifSub","","");renderNotifDot()}
+function markAllRead(){notifs.forEach(n=>n.read=true);persist();renderNotifs()}
+function renderSettings(){$("setState").value=settings.state;$("setPriceAlerts").checked=!!settings.priceAlerts;
+  $("setJobAlerts").checked=!!settings.jobAlerts;$("setSubAlerts").checked=settings.subAlerts!==false}
+function saveSettings(){settings.state=$("setState").value;settings.priceAlerts=$("setPriceAlerts").checked;
+  settings.jobAlerts=$("setJobAlerts").checked;settings.subAlerts=$("setSubAlerts").checked;persist();
+  $("locLabel").textContent=settings.state+" • All markets";toast("Settings saved ⚙️")}
+function exportAll(){download("naija-daily-my-data.json",{exportedAt:new Date().toISOString(),user,settings,reports,jobs,services,listings,budget,savedProducts,savedItems,notifs});
+  toast("Your data exported")}
+function deleteLocalData(){if(!confirm("Delete ALL NAIJA DAILY data on this device (profile, submissions, saved items and budget)?"))return;
+  Object.keys(localStorage).filter(k=>k.indexOf("nd_")===0).forEach(k=>localStorage.removeItem(k));location.reload()}
+
+/* ---------- profile submissions ---------- */
+function myRow(icon,title,sub,status){return '<div class="card listitem"><div class="avatar" aria-hidden="true">'+icon+
+  '</div><div style="flex:1"><b>'+esc(title)+'</b><br><small class="muted">'+esc(sub)+"</small><p>"+statusPill(status)+
+  (status==="pending"?'<span class="muted small"> '+t("pendingNote")+"</span>":"")+"</p></div></div>"}
+function renderMySubs(){const me=user?user.name:"Guest";const rows=[];
+  reports.filter(r=>r.by===me).forEach(r=>rows.push(myRow("🥘",r.product+" — "+fmt(r.price),r.market+", "+r.state+" • "+when(r.at),r.status)));
+  jobs.filter(j=>j.by===me).forEach(j=>rows.push(myRow("💼",j.title,j.company+", "+j.state+" • "+when(j.at),j.status)));
+  services.filter(s=>s.by===me).forEach(s=>rows.push(myRow("🛠️",s.name,s.trade+", "+s.state+" • "+when(s.at),s.status)));
+  listings.filter(l=>l.by===me).forEach(l=>rows.push(myRow("🏪",l.title,fmt(l.price)+" • "+l.state+" • "+when(l.at),l.status)));
+  $("mySubs").innerHTML=rows.length?rows.join(""):emptyState("📭","emptySubs","emptySubsSub",t("postSomething"),"post")}
+
+/* ---------- Admin dashboard ---------- */
+function adminTab(kind){adminKind=kind;document.querySelectorAll("#adminTabs button").forEach(b=>b.classList.toggle("on",b.dataset.atab===kind));renderAdmin()}
+function adminAct(kind,id,status){const coll={prices:reports,jobs:jobs,services:services,listings:listings}[kind];
+  const it=(coll||[]).find(x=>String(x.id)===String(id));if(!it)return;
+  if(status==="delete"){const i=coll.indexOf(it);coll.splice(i,1);toast("Deleted")}
+  else{it.status=status;toast("Marked "+status);
+    notify("Submission update",'"'+(it.title||it.name||it.product)+'" is now '+status+".")}
+  persist();renderAll()}
+function adminRow(kind,it,title,sub){const okLabel=kind==="prices"?"Verify":"Approve",okStatus=kind==="prices"?"verified":"approved";
+  return '<div class="card"><div class="row"><div><b>'+esc(title)+'</b><br><small class="muted">'+esc(sub)+"</small></div>"+statusPill(it.status)+"</div>"+
+  '<p class="muted small">By '+esc(it.by||"Guest")+" • "+when(it.at)+(it.reported?' • ⚠️ '+it.reported+" report(s)":"")+"</p>"+
+  '<button class="btn small" onclick="adminAct(\''+kind+"',"+it.id+",'"+okStatus+"')\">✅ "+okLabel+"</button> "+
+  (kind==="prices"?'<button class="btn small light" onclick="adminAct(\'prices\','+it.id+",'community_reported')\">Community reported</button> ":"")+
+  '<button class="btn small light" onclick="adminAct(\''+kind+"',"+it.id+",'pending')\">Pending</button> "+
+  '<button class="btn small danger" onclick="adminAct(\''+kind+"',"+it.id+",'rejected')\">Reject</button> "+
+  '<button class="chip" onclick="adminAct(\''+kind+"',"+it.id+",'delete')\">🗑️ Delete</button></div>"}
+function renderAdmin(){
+  const pend=a=>a.filter(x=>x.status==="pending").length,pub=a=>a.filter(isPublic).length,rep=a=>a.reduce((s,x)=>s+(x.reported||0),0);
+  const stats=[[pend(reports)+pend(jobs)+pend(services)+pend(listings),"Pending review"],
+    [reports.filter(r=>r.status==="verified").length,"Verified prices"],
+    [pub(jobs)+pub(services)+pub(listings),"Approved posts"],
+    [rep(reports)+rep(jobs)+rep(services)+rep(listings),"User reports"]];
+  $("adminStats").innerHTML=stats.map(s=>'<div class="card stat"><div class="num">'+s[0]+"</div><small>"+esc(s[1])+"</small></div>").join("");
+  $("admMarkets").textContent=MARKETS.length;$("admProducts").textContent=PRODUCTS.length;
+  let rows=[];
+  if(adminKind==="prices")rows=reports.map(r=>adminRow("prices",r,r.product+" — "+fmt(r.price)+" / "+r.qty+" "+r.unit,r.market+", "+r.state+(r.note?" • "+r.note:"")));
+  if(adminKind==="jobs")rows=jobs.map(j=>adminRow("jobs",j,j.title,j.company+" • "+j.city+", "+j.state+" • "+j.type));
+  if(adminKind==="services")rows=services.map(s=>adminRow("services",s,s.name,s.trade+" • "+s.city+", "+s.state));
+  if(adminKind==="listings")rows=listings.map(l=>adminRow("listings",l,l.title+" — "+fmt(l.price),l.vendor+" • "+l.city+", "+l.state));
+  $("adminList").innerHTML=rows.length?rows.join(""):
+    '<div class="card empty"><div class="big">🛡️</div><h3>Queue is empty</h3><p class="muted">No '+esc(adminKind)+' have been submitted on this device yet. Submissions appear here for review — nothing is pre-filled.</p></div>'}
+
+/* ---------- global search ---------- */
+function searchGo(){const q=$("globalSearch").value.trim().toLowerCase();if(!q)return;
+  const p=PRODUCTS.find(x=>x[0].toLowerCase().includes(q));if(p)return pickProduct(p[0]);
+  const m=MARKETS.find(x=>x.join(" ").toLowerCase().includes(q));
+  if(m){$("marketSearch").value=m[0];go("markets");renderMarkets();return}
+  if(jobs.filter(isPublic).some(j=>(j.title+" "+j.company).toLowerCase().includes(q))){$("jobSearch").value=q;return go("jobs")}
+  if(services.filter(isPublic).some(s=>(s.name+" "+s.trade).toLowerCase().includes(q))){$("svcSearch").value=q;return go("services")}
+  if(listings.filter(isPublic).some(l=>(l.title+" "+l.vendor).toLowerCase().includes(q))){$("mktSearch").value=q;return go("marketplace")}
+  const trade=TRADES.find(x=>x.toLowerCase().includes(q));if(trade){$("svcTrade").value=trade;return go("services")}
+  toast("Nothing found for “"+q+"” yet — no fake results. Try a product like rice, or post it yourself.")}
+
+/* ---------- render all & init ---------- */
+function renderAll(){renderHome();renderCompare();renderMarkets();renderJobs();renderServices();renderListings();
+  renderBudget();renderSaved();renderNotifs();renderSettings();renderMySubs();renderAdmin();initProfile()}
+function fill(sel,arr,allLabel){sel.innerHTML=(allLabel?'<option value="">'+esc(allLabel)+"</option>":"")+
+  arr.map(x=>'<option value="'+esc(x)+'">'+esc(x)+"</option>").join("")}
+function init(){
+  ["authState","subState","jpState","spState","lpState","setState","profEditState"].forEach(id=>fill($(id),STATES));
+  ["cmpState","jobState","svcState","mktState"].forEach(id=>fill($(id),STATES,"All states"));
+  fill($("cmpUnit"),UNITS);fill($("subUnit"),UNITS);
+  fill($("jpType"),JOB_TYPES);fill($("jobType"),JOB_TYPES,"All types");
+  fill($("jpCat"),JOB_CATS);fill($("jobCat"),JOB_CATS,"All categories");
+  fill($("spTrade"),TRADES);fill($("svcTrade"),TRADES,"All trades");
+  fill($("lpCat"),MKT_CATS);fill($("mktCat"),MKT_CATS,"All categories");
+  fill($("budCat"),BUDGET_CATS);
+  const po=PRODUCTS.map(p=>'<option value="'+esc(p[0])+'">'+esc(p[0])+"</option>").join("");
+  $("cmpProduct").innerHTML=po;$("subProduct").innerHTML=po;
+  $("subMarket").innerHTML=MARKETS.map(m=>'<option value="'+esc(m[0]+" — "+m[1]+", "+m[2])+'">'+esc(m[0]+" — "+m[1]+", "+m[2])+'</option>').join("")+'<option value="Other market">Other market</option>';
+  const homeState=(user&&user.state)||settings.state||"Lagos";
+  ["authState","subState","jpState","spState","lpState"].forEach(id=>$(id).value=homeState);
+  $("locLabel").textContent=homeState+" • All markets";
+  $("budMonth").value=new Date().toISOString().slice(0,7);
+  $("budDate").value=new Date().toISOString().slice(0,10);
+  applyI18n();authTab("register");renderAll();
+  setTimeout(()=>{$("splash").classList.add("hide");
+    if(!localStorage.getItem("nd_seen"))go("onboarding")},1200);
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
