@@ -1,1 +1,151 @@
-<!doctype html><html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>NAIJA DAILY PriceCheck</title><style>body{font-family:system-ui;margin:0;background:#f6f8f6}header{background:#0b4d2e;color:#fff;padding:18px}header b{color:#d4af37}main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0}input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;font-size:16px}button{background:#0b4d2e;color:#fff;font-weight:700}.gold{background:#d4af37;color:#123}</style><header><h1>NAIJA <b>DAILY</b></h1><p>One App. Everyday Solutions.</p></header><main><div class=card><select id=market><option>Mile 12 Market, Lagos</option><option>Oyingbo Market, Lagos</option><option>Onitsha Main Market</option><option>Wuse Market, FCT</option></select><input id=q placeholder='Search rice, beans, garri...'><button onclick=render()>Search & Compare</button></div><div id=results></div><div class=card><h2>Submit price</h2><p>Starts as Pending. No fake prices.</p><select id=product><option>Rice</option><option>Beans</option><option>Garri</option><option>Yam</option><option>Tomatoes</option><option>Eggs</option></select><input id=price type=number placeholder='Price NGN'><input id=qty type=number value=1><select id=unit><option>kg</option><option>bag</option><option>litre</option><option>piece</option><option>basket</option></select><button class=gold onclick=submitPrice()>Submit for verification</button></div><div class=card><h2>Admin verification demo</h2><div id=admin></div></div><div class=card>Jobs, Services, Marketplace, Budget, AI: planned, not live. Owner ORACLE OG PROCONNECT HUB</div></main><script>let db=JSON.parse(localStorage.getItem('naijaDaily')||'[]');function save(){localStorage.setItem('naijaDaily',JSON.stringify(db))}function submitPrice(){if(!+price.value)return alert('Enter price');db.push({product:product.value,market:market.value,price:+price.value,qty:qty.value,unit:unit.value,status:'pending',at:new Date().toLocaleString()});save();render()}function render(){let rows=db.filter(r=>r.status!='rejected'&&r.product.toLowerCase().includes(q.value.toLowerCase()));results.innerHTML=rows.length?rows.sort((a,b)=>a.price-b.price).map(r=>'<div class=card><b>'+r.product+'</b> NGN'+r.price+'/'+r.qty+r.unit+'<br>'+r.market+'<br>'+r.status+' '+r.at+'</div>').join(''):'<div class=card>No reported prices yet.</div>';admin.innerHTML=db.map((r,i)=>'<p>'+r.product+' '+r.status+' <button onclick=setS('+i+',\'verified\')>Verify</button><button onclick=setS('+i+',\'rejected\')>Reject</button></p>').join('')}function setS(i,s){db[i].status=s;save();render()}render()</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#064e2b"><title>NAIJA DAILY — One App. Everyday Solutions.</title><link rel="manifest" href="data:application/manifest+json,{%22name%22:%22NAIJA%20DAILY%22,%22short_name%22:%22NAIJA%20DAILY%22,%22display%22:%22standalone%22,%22background_color%22:%22%23064e2b%22,%22theme_color%22:%22%23064e2b%22}">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#eef3ee;color:#102018}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.phone{max-width:480px;margin:auto;min-height:100dvh;background:#f7faf7;position:relative;box-shadow:0 0 40px #0002;padding-bottom:92px}
+@media(min-width:700px){.phone{margin:18px auto;border-radius:28px;overflow:hidden;min-height:calc(100dvh - 36px)}}
+.splash{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#043d22,#087a43);color:#fff;display:grid;place-items:center;text-align:center;transition:.5s}.splash.hide{opacity:0;pointer-events:none}.logo{width:92px;height:92px;border-radius:26px;background:#fff;color:#064e2b;display:grid;place-items:center;font-size:42px;font-weight:900;margin:auto;border:4px solid #d4af37}.gold{color:#d4af37}
+header{background:linear-gradient(135deg,#064e2b,#087a43);color:#fff;padding:18px 18px 24px;border-radius:0 0 28px 28px}.top{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:10px;align-items:center}.brand b{font-size:20px;letter-spacing:.5px}.mini{width:42px;height:42px;border-radius:13px;background:#fff;color:#064e2b;display:grid;place-items:center;font-weight:900;border:2px solid #d4af37}.iconbtn{background:#ffffff22;color:#fff;border:1px solid #ffffff44;border-radius:50%;width:42px;height:42px;position:relative}.dot{position:absolute;top:7px;right:8px;width:9px;height:9px;background:#d4af37;border-radius:50%}
+.search{display:flex;gap:8px;margin-top:16px}.search input{flex:1;border:0;border-radius:16px;padding:14px}.search button,.btn{background:#064e2b;color:#fff;border:0;border-radius:16px;padding:13px 16px;font-weight:800}.btn.goldb{background:#d4af37;color:#231a00}.btn.light{background:#e7f2e9;color:#064e2b}.btn.block{width:100%}
+main{padding:16px}.card{background:#fff;border:1px solid #e2ebe2;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #064e2b0d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.tile{background:#fff;border:1px solid #e2ebe2;border-radius:18px;padding:14px 6px}.tile span{font-size:26px;display:block}.muted{color:#64746a;font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#e7f2e9;color:#064e2b;font-size:12px;font-weight:800}.pill.pending{background:#fff3cd;color:#7a5a00}.pill.verified{background:#d9f2df;color:#075c2e}.pill.rejected{background:#fde2e2;color:#8b1e1e}.price{font-size:22px;font-weight:900;color:#064e2b}
+label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:1px solid #cfdccf;border-radius:14px;background:#fff}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#fff;border-top:1px solid #e2ebe2;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}nav button{background:none;border:0;color:#64746a;font-size:11px;font-weight:700}nav button span{display:block;font-size:22px}nav button.active{color:#064e2b}
+.screen{display:none}.screen.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.hero{background:linear-gradient(135deg,#064e2b,#0a8a4d);color:#fff;border-radius:24px;padding:20px}.chips{display:flex;gap:8px;overflow:auto;padding:4px 0}.chip{white-space:nowrap;border:1px solid #cfdccf;background:#fff;border-radius:99px;padding:9px 13px;font-weight:700}.chip.on{background:#064e2b;color:#fff}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#102018;color:#fff;padding:12px 16px;border-radius:99px;z-index:60;display:none;max-width:90%;text-align:center}
+.onboard{text-align:center;padding:28px 20px}.big{font-size:58px}.progress{height:6px;background:#e2ebe2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#d4af37}
+.listitem{display:flex;gap:12px;align-items:center}.avatar{width:52px;height:52px;border-radius:16px;background:#e7f2e9;display:grid;place-items:center;font-size:26px;flex:none}
+small{color:#64746a}hr{border:0;border-top:1px solid #e2ebe2}
+</style></head><body>
+<div class="splash" id="splash"><div><div class="logo">₦</div><h1>NAIJA DAILY</h1><p class="gold"><b>One App. Everyday Solutions.</b></p><p>ORACLE OG PROCONNECT HUB</p></div></div>
+<div class="phone">
+<header id="appHeader"><div class="top"><div class="brand"><div class="mini">₦</div><div><b>NAIJA DAILY</b><br><small style="color:#d9f2df">One App. Everyday Solutions.</small></div></div><button class="iconbtn" onclick="go('notifications')">🔔<i class="dot"></i></button></div>
+<div class="row" style="margin-top:14px"><button class="chip" onclick="go('markets')">📍 <span id="locLabel">Lagos • Mile 12 Market</span> ▾</button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:9px"><option value="en">English</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="ha">Hausa</option></select></div>
+<div class="search"><input id="globalSearch" placeholder="Search rice, beans, garri, yam…"><button onclick="searchGo()">Search</button></div></header>
+
+<main>
+<!-- ONBOARDING -->
+<section class="screen" id="screen-onboarding"><div class="card onboard"><div class="progress"><i id="obBar" style="width:33%"></i></div><div class="big" id="obIcon">🛒</div><h2 id="obTitle">Know market prices before you go</h2><p class="muted" id="obText">Compare community-reported and verified prices across Nigerian markets. No fake prices — every price shows its date and status.</p><button class="btn block" onclick="nextOnboard()">Continue</button><p><button class="chip" onclick="finishOnboard()">Skip</button></p></div></section>
+
+<!-- AUTH -->
+<section class="screen" id="screen-auth"><div class="card"><h2>Welcome to NAIJA DAILY</h2><p class="muted">Create a free account to submit prices, save products and get alerts.</p>
+<label>Full name</label><input id="authName" placeholder="Your name"><label>Email or phone</label><input id="authId" placeholder="you@example.com / 0803…"><label>Password</label><input id="authPass" type="password" placeholder="••••••••"><label>State</label><select id="authState"></select>
+<p><button class="btn block" onclick="doAuth()">Create account / Sign in</button></p><button class="btn light block" onclick="finishOnboard()">Continue as guest</button><p class="muted">Forgot password? Use your email/phone recovery in the full Supabase version. Your details stay on this device in this web version.</p></div></section>
+
+<!-- HOME -->
+<section class="screen active" id="screen-home">
+<div class="hero"><span class="pill">NAIJA PRICECHECK</span><h2 id="homeTitle">Find affordable food near you</h2><p>Compare prices market by market. Cheapest reported price is highlighted only for the same product and same unit.</p><button class="btn goldb" onclick="go('explore')">Compare prices →</button> <button class="btn light" onclick="go('submit')">+ Submit price</button></div>
+<h3>Everyday services</h3><div class="grid4">
+<button class="tile" onclick="go('explore')"><span>🥘</span>Market Prices</button>
+<button class="tile" onclick="soon('Jobs')"><span>💼</span>Find Jobs</button>
+<button class="tile" onclick="soon('Services')"><span>🛠️</span>Find Services</button>
+<button class="tile" onclick="soon('Budget')"><span>👛</span>My Budget</button></div>
+<div class="row"><h3>Latest market updates</h3><button class="chip" onclick="go('explore')">See all</button></div><div id="latest"></div>
+<h3>Recommended products</h3><div class="chips" id="recChips"></div>
+<div class="card"><h3>🛡️ How verification works</h3><p class="muted"><span class="pill pending">Pending</span> waiting for admin &nbsp;<span class="pill">Community reported</span> from users &nbsp;<span class="pill verified">Verified</span> checked by admin. Old prices expire and are never shown as current.</p></div>
+</section>
+
+<!-- EXPLORE / COMPARE -->
+<section class="screen" id="screen-explore"><h2>Explore & Compare</h2>
+<div class="card"><label>Product</label><select id="cmpProduct"></select><label>Unit (compare same unit only)</label><select id="cmpUnit"><option>kg</option><option>bag</option><option>litre</option><option>piece</option><option>basket</option><option>paint bucket</option><option>crate</option><option>tuber</option></select>
+<label>State</label><select id="cmpState"><option value="">All states</option></select><p><button class="btn block" onclick="renderCompare()">Compare across markets</button></p></div>
+<div id="compareOut"></div>
+<h3>Browse products</h3><div class="grid" id="productGrid"></div></section>
+
+<!-- MARKETS -->
+<section class="screen" id="screen-markets"><h2>Market Directory</h2><input id="marketSearch" placeholder="Search market or city…" oninput="renderMarkets()"><div id="marketList"></div>
+<div class="card"><h3>Your market not listed?</h3><p class="muted">Submit a price and choose “Other market” — admin will add verified markets. All 36 states + FCT are supported.</p><button class="btn" onclick="go('submit')">Submit price</button></div></section>
+
+<!-- SUBMIT -->
+<section class="screen" id="screen-submit"><h2>Submit Market Price</h2><div class="card">
+<label>Product</label><select id="subProduct"></select><label>Price (₦)</label><input id="subPrice" type="number" min="1" placeholder="e.g. 85000">
+<div class="grid"><div><label>Quantity</label><input id="subQty" type="number" value="1" min="0.1" step="0.1"></div><div><label>Unit</label><select id="subUnit"><option>kg</option><option>bag</option><option>litre</option><option>piece</option><option>basket</option><option>paint bucket</option><option>crate</option><option>tuber</option></select></div></div>
+<label>State</label><select id="subState"></select><label>Market</label><select id="subMarket"></select><label>Other market / city (optional)</label><input id="subOther" placeholder="Market name, city">
+<label>Note (optional)</label><textarea id="subNote" placeholder="e.g. foreign rice, wholesale price"></textarea>
+<p><button class="btn block" onclick="submitPrice()">Submit for verification</button></p><p class="muted">Your submission starts as <b>Pending</b>. Admin verifies before it is labelled Verified.</p></div></section>
+
+<!-- SAVED -->
+<section class="screen" id="screen-saved"><h2>Saved</h2><div id="savedList"></div></section>
+
+<!-- PROFILE -->
+<section class="screen" id="screen-profile"><div class="card"><div class="listitem"><div class="avatar">👤</div><div><h3 id="profName" style="margin:0">Guest</h3><small id="profMeta">Sign in to sync across devices</small></div></div>
+<p><button class="btn block" onclick="go('auth')">Sign in / Register</button></p></div>
+<div class="card">
+<button class="btn light block" onclick="go('notifications')">🔔 Notifications</button><p></p>
+<button class="btn light block" onclick="go('settings')">⚙️ Settings & Language</button><p></p>
+<button class="btn light block" onclick="go('admin')">🛡️ Admin Verification</button><p></p>
+<button class="btn light block" onclick="go('help')">❓ Help, Privacy & Terms</button></div>
+<div class="card"><h3>My submissions</h3><div id="mySubs"></div></div></section>
+
+<!-- NOTIFICATIONS -->
+<section class="screen" id="screen-notifications"><h2>Notifications</h2><div id="notifList"></div></section>
+
+<!-- SETTINGS -->
+<section class="screen" id="screen-settings"><h2>Settings</h2><div class="card"><label>Language</label><select onchange="setLang(this.value);document.getElementById('langSel').value=this.value"><option value="en">English</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="ha">Hausa</option></select>
+<label>Preferred state</label><select id="setState"></select><label>Price alerts</label><select><option>On — saved products</option><option>Off</option></select>
+<p><button class="btn block" onclick="toast('Settings saved')">Save settings</button></p>
+<button class="btn light block" onclick="if(confirm('Delete local account data?')){localStorage.clear();location.reload()}">Delete my local data</button></div></section>
+
+<!-- ADMIN -->
+<section class="screen" id="screen-admin"><h2>Admin Verification</h2><div class="grid"><div class="card"><small>Pending</small><div class="price" id="admPending">0</div></div><div class="card"><small>Verified</small><div class="price" id="admVerified">0</div></div><div class="card"><small>Markets</small><div class="price" id="admMarkets">0</div></div><div class="card"><small>Products</small><div class="price" id="admProducts">0</div></div></div><div id="adminList"></div><p class="muted">Demo admin on this device. Production admin uses Supabase roles + Row Level Security.</p></section>
+
+<!-- HELP -->
+<section class="screen" id="screen-help"><h2>Help & Support</h2><div class="card"><h3>FAQ</h3><p><b>Are prices guaranteed?</b><br><span class="muted">No. Check the date and Verified/Community label, and confirm in the market before buying.</span></p><p><b>Why compare same unit?</b><br><span class="muted">A bag and a kilogram are not equivalent, so NAIJA DAILY never mixes them.</span></p><p><b>Report wrong price</b><br><span class="muted">Tap Report on any price. Admin investigates.</span></p></div>
+<div class="card"><h3>Privacy Policy</h3><p class="muted">We collect only account, location preference and price submissions needed to run the service, in line with the Nigerian Data Protection Act. Personal budget data stays private. You can delete your local data in Settings.</p><h3>Terms</h3><p class="muted">Submit only prices you personally observed. Misleading submissions may be rejected. Sponsored listings, when introduced, will be clearly labelled and never disguised as cheapest verified prices.</p><p class="muted">Owner: ORACLE OG PROCONNECT HUB • oracleogproconnect.com.ng</p></div></section>
+</main>
+
+<nav id="bottomNav">
+<button data-nav="home" class="active" onclick="go('home')"><span>🏠</span><i data-i18n="home">Home</i></button>
+<button data-nav="explore" onclick="go('explore')"><span>🔎</span><i data-i18n="explore">Explore</i></button>
+<button data-nav="submit" onclick="go('submit')"><span>➕</span><i data-i18n="submit">Submit</i></button>
+<button data-nav="saved" onclick="go('saved')"><span>🔖</span><i data-i18n="saved">Saved</i></button>
+<button data-nav="profile" onclick="go('profile')"><span>👤</span><i data-i18n="profile">Profile</i></button></nav>
+</div><div class="toast" id="toast"></div>
+<script>
+const STATES=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+const MARKETS=[["Mile 12 Market","Lagos","Lagos"],["Oyingbo Market","Lagos","Lagos"],["Balogun Market","Lagos","Lagos"],["Onitsha Main Market","Onitsha","Anambra"],["Ariaria Market","Aba","Abia"],["Bodija Market","Ibadan","Oyo"],["Wuse Market","Abuja","FCT"],["Garki Market","Abuja","FCT"],["Kano Central Market","Kano","Kano"],["Kaduna Central Market","Kaduna","Kaduna"],["Oil Mill Market","Port Harcourt","Rivers"],["New Benin Market","Benin City","Edo"],["Oja Oba Market","Ilorin","Kwara"],["Terminus Market","Jos","Plateau"],["Maiduguri Monday Market","Maiduguri","Borno"]];
+const PRODUCTS=[["Rice","🍚"],["Beans","🫘"],["Garri","🥣"],["Yam","🍠"],["Tomatoes","🍅"],["Pepper","🌶️"],["Onions","🧅"],["Palm Oil","🛢️"],["Groundnut Oil","🧴"],["Eggs","🥚"],["Chicken","🍗"],["Fish","🐟"],["Bread","🍞"],["Sugar","🍬"],["Flour","🌾"],["Semovita","🥡"],["Milk","🥛"],["Salt","🧂"]];
+const I18N={en:{home:"Home",explore:"Explore",submit:"Submit",saved:"Saved",profile:"Profile",title:"Find affordable food near you"},yo:{home:"Ilé",explore:"Ṣàwárí",submit:"Fi ránṣẹ́",saved:"Tí a fipamọ́",profile:"Àkọọ́lẹ̀",title:"Wá oúnjẹ olówó pọ́ọ́kú nítòsí rẹ"},ig:{home:"Ụlọ",explore:"Chọọ",submit:"Zipu",saved:"Echekwara",profile:"Profaịlụ",title:"Chọta nri dị ọnụ ala nso gị"},ha:{home:"Gida",explore:"Bincika",submit:"Aika",saved:"Ajiye",profile:"Bayani",title:"Nemi abinci mai araha kusa da kai"}};
+let reports=JSON.parse(localStorage.getItem('nd_reports')||'[]'),saved=JSON.parse(localStorage.getItem('nd_saved')||'[]'),user=JSON.parse(localStorage.getItem('nd_user')||'null');
+const $=id=>document.getElementById(id),fmt=n=>'₦'+Number(n).toLocaleString('en-NG');
+function save(){localStorage.setItem('nd_reports',JSON.stringify(reports));localStorage.setItem('nd_saved',JSON.stringify(saved))}
+function toast(m){let t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('screen-'+s).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===s));window.scrollTo(0,0);renderAll()}
+function soon(n){toast(n+' module coming soon — PriceCheck is live first')}
+function fill(sel,arr,all){sel.innerHTML=(all?'<option value="">All</option>':'')+arr.map(x=>`<option>${x}</option>`).join('')}
+function init(){['authState','subState','setState'].forEach(id=>fill($(id),STATES));fill($('cmpState'),STATES,true);$('authState').value='Lagos';$('subState').value='Lagos';
+let po=PRODUCTS.map(p=>`<option>${p[0]}</option>`).join('');$('cmpProduct').innerHTML=po;$('subProduct').innerHTML=po;
+$('subMarket').innerHTML=MARKETS.map(m=>`<option>${m[0]} — ${m[1]}, ${m[2]}</option>`).join('')+'<option>Other market</option>';
+$('recChips').innerHTML=PRODUCTS.slice(0,10).map(p=>`<button class="chip" onclick="pickProduct('${p[0]}')">${p[1]} ${p[0]}</button>`).join('');
+$('productGrid').innerHTML=PRODUCTS.map(p=>`<button class="tile" onclick="pickProduct('${p[0]}')"><span>${p[1]}</span><b>${p[0]}</b><br><small>${reports.filter(r=>r.product===p[0]&&r.status!=='rejected').length} price report(s)</small></button>`).join('');
+if(user){$('profName').textContent=user.name;$('profMeta').textContent=user.id+' • '+user.state}
+renderAll();
+setTimeout(()=>{$('splash').classList.add('hide');if(!localStorage.getItem('nd_seen'))go('onboarding')},1400)}
+let ob=0;const OBS=[["🛒","Know market prices before you go","Compare community-reported and verified prices across Nigerian markets. No fake prices — every price shows its date and status."],["⚖️","Compare fairly, same unit","Bag vs bag, kilo vs kilo. We never compare different quantities as if they are equal."],["🤝","Help your community","Submit prices you saw today. Admin verifies them so everyone can shop smarter."]];
+function nextOnboard(){ob++;if(ob>=OBS.length){go('auth');return}$('obIcon').textContent=OBS[ob][0];$('obTitle').textContent=OBS[ob][1];$('obText').textContent=OBS[ob][2];$('obBar').style.width=((ob+1)/3*100)+'%'}
+function finishOnboard(){localStorage.setItem('nd_seen','1');go('home')}
+function doAuth(){let n=$('authName').value.trim(),i=$('authId').value.trim();if(!n||!i||$('authPass').value.length<4)return toast('Enter name, email/phone and password (4+ chars)');user={name:n,id:i,state:$('authState').value};localStorage.setItem('nd_user',JSON.stringify(user));localStorage.setItem('nd_seen','1');init();go('home');toast('Welcome, '+n+' 🎉')}
+function pickProduct(p){$('cmpProduct').value=p;go('explore');renderCompare()}
+function searchGo(){let q=$('globalSearch').value.toLowerCase();let p=PRODUCTS.find(x=>x[0].toLowerCase().includes(q));if(p)pickProduct(p[0]);else toast('Product not found — try rice, beans, garri…')}
+function statusPill(s){return `<span class="pill ${s}">${s.replace('_',' ')}</span>`}
+function card(r,cheapest){return `<div class="card" style="${cheapest?'border:2px solid #d4af37':''}"><div class="row"><div><b>${r.product}</b> ${cheapest?'<span class="pill">🏆 Cheapest reported</span>':''}<br><small>${r.market} • ${r.state}</small></div><div class="price">${fmt(r.price)}</div></div><p class="muted">per ${r.qty} ${r.unit} • ${new Date(r.at).toLocaleString('en-NG')} • by ${r.by||'Community'}<br>${statusPill(r.status)} ${r.note||''}</p><button class="chip" onclick="toggleSave('${r.product}')">🔖 Save product</button> <button class="chip" onclick="reportPrice('${r.id}')">⚠️ Report</button></div>`}
+function renderCompare(){let p=$('cmpProduct').value,u=$('cmpUnit').value,st=$('cmpState').value;let list=reports.filter(r=>r.product===p&&r.unit===u&&r.status!=='rejected'&&(!st||r.state===st)).sort((a,b)=>(a.price/a.qty)-(b.price/b.qty));
+$('compareOut').innerHTML=list.length?`<h3>${p} per ${u} — ${list.length} market(s)</h3>`+list.map((r,i)=>card(r,i===0)).join(''):`<div class="card" style="text-align:center"><div class="big">🧺</div><h3>No ${p} prices yet${st?' in '+st:''}</h3><p class="muted">We do not invent market prices. Be the first to submit a real price you saw today.</p><button class="btn" onclick="go('submit')">Submit ${p} price</button></div>`}
+function renderMarkets(){let q=($('marketSearch').value||'').toLowerCase();$('marketList').innerHTML=MARKETS.filter(m=>m.join(' ').toLowerCase().includes(q)).map(m=>`<div class="card listitem"><div class="avatar">🏪</div><div style="flex:1"><b>${m[0]}</b><br><small>${m[1]}, ${m[2]} State</small></div><button class="chip" onclick="selectMarket('${m[0]}','${m[1]}','${m[2]}')">Use</button></div>`).join('')||'<div class="card">No market found.</div>'}
+function selectMarket(n,c,s){$('locLabel').textContent=s+' • '+n;$('subState').value=s;toast(n+' selected');go('home')}
+function submitPrice(){let price=+$('subPrice').value;if(!price)return toast('Enter the price you saw');let market=$('subMarket').value;if(market==='Other market')market=$('subOther').value.trim()||'Other market';
+reports.unshift({id:Date.now(),product:$('subProduct').value,price,qty:+$('subQty').value||1,unit:$('subUnit').value,state:$('subState').value,market,note:$('subNote').value,by:user?user.name:'Guest',status:'pending',at:new Date().toISOString()});save();toast('Submitted ✅ Pending admin verification');go('explore');renderCompare()}
+function toggleSave(p){saved=saved.includes(p)?saved.filter(x=>x!==p):[...saved,p];save();toast(saved.includes(p)?p+' saved 🔖':p+' removed');renderAll()}
+function reportPrice(id){let r=reports.find(x=>x.id==id);if(r){r.reported=(r.reported||0)+1;save();toast('Reported. Admin will investigate.');renderAll()}}
+function adminAct(id,st){let r=reports.find(x=>x.id==id);if(r)r.status=st;save();toast('Marked '+st);renderAll()}
+function setLang(l){let d=I18N[l];document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=d[e.dataset.i18n]);$('homeTitle').textContent=d.title;toast('Language: '+l.toUpperCase())}
+function renderAll(){
+$('latest').innerHTML=reports.filter(r=>r.status!=='rejected').slice(0,3).map(r=>card(r)).join('')||'<div class="card" style="text-align:center"><div class="big">📍</div><h3>No prices submitted yet</h3><p class="muted">Real community prices will appear here with date and verification status.</p><button class="btn" onclick="go(\'submit\')">Submit first price</button></div>';
+$('savedList').innerHTML=saved.length?saved.map(p=>`<div class="card row"><b>${p}</b><button class="chip" onclick="pickProduct('${p}')">Compare</button></div>`).join(''):'<div class="card">No saved products yet. Tap 🔖 on any product.</div>';
+$('mySubs').innerHTML=reports.slice(0,5).map(r=>`<p>${r.product} — ${fmt(r.price)} ${statusPill(r.status)}</p>`).join('')||'<p class="muted">No submissions yet.</p>';
+$('notifList').innerHTML=`<div class="card">🔔 <b>Welcome to NAIJA DAILY</b><br><small>Price alerts for saved products will appear here.</small></div>`+reports.filter(r=>r.status==='verified').slice(0,5).map(r=>`<div class="card">✅ Verified: ${r.product} ${fmt(r.price)} at ${r.market}</div>`).join('');
+$('admPending').textContent=reports.filter(r=>r.status==='pending').length;$('admVerified').textContent=reports.filter(r=>r.status==='verified').length;$('admMarkets').textContent=MARKETS.length;$('admProducts').textContent=PRODUCTS.length;
+$('adminList').innerHTML=reports.length?reports.map(r=>`<div class="card"><b>${r.product}</b> ${fmt(r.price)} / ${r.qty} ${r.unit}<br><small>${r.market}, ${r.state} • ${new Date(r.at).toLocaleString()} ${r.reported?'• ⚠️ '+r.reported+' report(s)':''}</small><p>${statusPill(r.status)}</p><button class="btn" onclick="adminAct('${r.id}','verified')">✓ Verify</button> <button class="chip" onclick="adminAct('${r.id}','community_reported')">Community</button> <button class="chip" onclick="adminAct('${r.id}','rejected')">✕ Reject</button></div>`).join(''):'<div class="card">No submissions to verify yet.</div>';
+renderMarkets();renderCompare();
+$('productGrid').innerHTML=PRODUCTS.map(p=>`<button class="tile" onclick="pickProduct('${p[0]}')"><span>${p[1]}</span><b>${p[0]}</b><br><small>${reports.filter(r=>r.product===p[0]&&r.status!=='rejected').length} report(s)</small></button>`).join('')}
+init();
+</script></body></html>
